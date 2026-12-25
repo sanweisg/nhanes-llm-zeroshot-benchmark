@@ -1,4 +1,4 @@
-# Zero-shot LLM prediction of NHANES outcomes: code and derived data
+﻿# Zero-shot LLM prediction of NHANES outcomes: code and derived data
 
 This repository holds the analysis code, derived datasets, tables and figures for a benchmark study that compares open-source large language models (LLMs) with trained machine-learning models for predicting three individual outcomes from short NHANES 2021–2023 profiles: hypertension, diabetes and depression.
 
@@ -36,6 +36,8 @@ For each outcome, 300 respondents form a stratified test set (random seed 42); t
 | Diabetes | 0.799 | 0.760 | 0.747 | 0.704 | 0.723 |
 | Depression | 0.749 | 0.664 | 0.676 | 0.616 | 0.622 |
 
+External validation (NHANES 2017–2018, 300 per outcome): logistic regression AUC 0.801, 0.740 and 0.712; Qwen4-35B 0.756, 0.651 and 0.646 (DeLong p versus logistic regression 0.006, <0.001 and 0.159).
+
 Qwen4 vs logistic regression DeLong p = 0.218, 0.147 and 0.006. Qwen4 positive rates: 64.0%, 25.0% and 20.3% against observed 55.0%, 16.3% and 12.7%. Independent Platt scaling reduced Qwen4 Brier scores from 0.254/0.176/0.198 to 0.207/0.120/0.107 with AUC unchanged.
 
 ## Layout
@@ -51,10 +53,11 @@ Python 3.12 with pandas 2.3, numpy, scikit-learn 1.9, xgboost 3.4, lightgbm 4.7,
 
 ## Notes
 
-- External validation on NHANES 2017–2018 was not performed.
-- The HbA1c sensitivity analysis was run for Qwen4 and the four trained models only (292 test respondents with HbA1c measured); Muse was not rerun.
+- External validation used NHANES 2017–2018 (cycle J) with 300 respondents per outcome; trained models were applied unchanged and Qwen4-35B answered the basic prompt zero-shot. Muse-30B was not run on the external sample.
+- The HbA1c sensitivity analysis was run for Qwen4-35B, Muse-30B and the four trained models on the 292 test respondents with HbA1c measured.
 - Subgroup estimates are descriptive; no design-based variance estimation was performed.
 
 ## License
 
 Code: MIT (`LICENSE`). Derived data, tables and figures: CC BY 4.0.
+

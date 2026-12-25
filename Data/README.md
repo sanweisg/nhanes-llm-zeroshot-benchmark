@@ -30,3 +30,14 @@ All files are derived from NHANES 2021–2023 public-use data (de-identified).
 | `tripod_ai_checklist_filled.csv`, `tripod_llm_checklist_filled.csv` | 52 / 49 | Filled checklists |
 | `table1_characteristics_v2.csv` | — | Weighted sample characteristics |
 | `fig5_calibration_v2.csv` | — | Calibration curve data (quintiles) |
+
+## Added: external validation (NHANES 2017-2018) and Muse HbA1c sensitivity
+
+| File | Content |
+|---|---|
+| 
+hanes_analytic_2017_v2.csv | NHANES 2017-2018 analytic dataset (same 8 features and 3 outcomes; BPX_J auscultatory readings, BPQ050A medication) |
+| 	est300_2017_*.csv | External test sets, 300 per outcome (seed 42) |
+| external_2017_traditional.csv, external_2017_traditional_pred.csv | Trained models (fit on 2021-2023) applied to the external test sets |
+| llm_external_2017_qwen4.csv, external_2017_qwen_summary.csv, external_2017_delong.csv | Qwen4-35B external predictions, summary and DeLong tests |
+| llm_v2_hba1c_muse.csv | Muse-30B on the 292 diabetes test respondents with HbA1c added (basic+hba1c prompt) |

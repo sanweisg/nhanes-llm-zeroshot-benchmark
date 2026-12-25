@@ -20,6 +20,15 @@ tp = pd.read_csv("traditional_v2_pred.csv")
 th = pd.read_csv("traditional_hba1c_pred.csv")
 for name, df, col in [("Logistic without HbA1c", tp, "traditional"), ("Logistic with HbA1c", th, "hba1c")]:
     pass
+# Muse on the same 292 respondents
+m0 = pd.read_csv("llm_v2_muse.csv")
+m0 = m0[m0.outcome == "DIAB"].sort_values("idx").reset_index(drop=True)
+m0 = m0[test.LBXGH.notna().values].reset_index(drop=True)
+m1 = pd.read_csv("llm_v2_hba1c_muse.csv").sort_values("idx").reset_index(drop=True)
+assert len(m0) == len(sub) and len(m1) == len(sub)
+for name, s in [("Muse without HbA1c", m0), ("Muse with HbA1c", m1)]:
+    rows.append(dict(model=name, auc=roc_auc_score(y, s.p_yes.values), bacc=balanced_accuracy_score(y, s.pred.values),
+                     brier=brier_score_loss(y, s.p_yes.values), yes_rate=s.pred.mean(), parse_ok=(s.finish_reason != "error").mean()))
 # baseline traditional on the same 292 SEQNs
 for m in ["Logistic", "Random forest", "XGBoost", "LightGBM"]:
     p0 = tp[(tp.outcome == "DIAB") & (tp.model == m)].set_index("SEQN").loc[sub.SEQN].p.values
