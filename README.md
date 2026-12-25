@@ -40,6 +40,8 @@ External validation (NHANES 2017–2018, 300 per outcome): logistic regression A
 
 Qwen4 vs logistic regression DeLong p = 0.218, 0.147 and 0.006. Qwen4 positive rates: 64.0%, 25.0% and 20.3% against observed 55.0%, 16.3% and 12.7%. Independent Platt scaling reduced Qwen4 Brier scores from 0.254/0.176/0.198 to 0.207/0.120/0.107 with AUC unchanged.
 
+Full-sample evaluation (Qwen4 zero-shot vs five-fold out-of-fold trained models): AUC 0.739, 0.735 and 0.657 for Qwen4 against 0.767, 0.792 and 0.701 for logistic regression (DeLong p < 0.001 for all three); survey-weighted AUC 0.749, 0.764 and 0.639 against 0.780, 0.812 and 0.681 with non-overlapping balanced-repeated-replication intervals.
+
 ## Layout
 
 - `Scripts/` — analysis code; `README.txt` gives the run order (1–26).
@@ -60,4 +62,5 @@ Python 3.12 with pandas 2.3, numpy, scikit-learn 1.9, xgboost 3.4, lightgbm 4.7,
 ## License
 
 Code: MIT (`LICENSE`). Derived data, tables and figures: CC BY 4.0.
+
 
