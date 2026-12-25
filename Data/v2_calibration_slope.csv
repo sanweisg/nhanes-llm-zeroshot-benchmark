@@ -1,0 +1,10 @@
+outcome,model,cal_intercept,cal_slope,citl
+HTN,Qwen4 raw,0.051,0.214,-0.544
+HTN,Qwen4 Platt,-0.096,1.112,-0.066
+HTN,Logistic,-0.033,0.984,-0.037
+DIAB,Qwen4 raw,-1.132,0.253,-1.419
+DIAB,Qwen4 Platt,0.279,1.148,0.057
+DIAB,Logistic,0.06,1.015,0.041
+DEPR,Qwen4 raw,-1.559,0.149,-2.039
+DEPR,Qwen4 Platt,-0.048,1.003,-0.053
+DEPR,Logistic,0.244,1.23,-0.117

@@ -1,0 +1,61 @@
+outcome,variable,level,model,n,observed,pred_rate,bacc,bacc_lo,bacc_hi
+HTN,sex,Female,qwen,157,0.567,0.669,0.688,0.607,0.758
+HTN,sex,Female,muse,157,0.567,0.739,0.633,0.565,0.699
+HTN,sex,Male,qwen,143,0.531,0.608,0.665,0.586,0.742
+HTN,sex,Male,muse,143,0.531,0.678,0.689,0.612,0.759
+HTN,race,Mexican American,qwen,14,0.429,0.429,0.562,0.278,0.844
+HTN,race,Mexican American,muse,14,0.429,0.5,0.646,0.364,0.875
+HTN,race,Non-Hispanic Black,qwen,34,0.765,0.794,0.529,0.362,0.696
+HTN,race,Non-Hispanic Black,muse,34,0.765,0.765,0.673,0.468,0.88
+HTN,race,Non-Hispanic White,qwen,186,0.543,0.656,0.692,0.627,0.753
+HTN,race,Non-Hispanic White,muse,186,0.543,0.747,0.646,0.586,0.713
+HTN,race,Other,qwen,33,0.606,0.576,0.785,0.636,0.922
+HTN,race,Other,muse,33,0.606,0.606,0.81,0.662,0.949
+HTN,race,Other Hispanic,qwen,33,0.364,0.545,0.595,0.426,0.774
+HTN,race,Other Hispanic,muse,33,0.364,0.636,0.589,0.428,0.752
+HTN,edu3,<High school,qwen,38,0.684,0.816,0.609,0.46,0.755
+HTN,edu3,<High school,muse,38,0.684,0.789,0.651,0.483,0.797
+HTN,edu3,High school,qwen,56,0.679,0.839,0.545,0.432,0.661
+HTN,edu3,High school,muse,56,0.679,0.821,0.614,0.498,0.736
+HTN,edu3,Some college+,qwen,206,0.49,0.553,0.695,0.631,0.76
+HTN,edu3,Some college+,muse,206,0.49,0.665,0.663,0.606,0.72
+DIAB,sex,Female,qwen,174,0.167,0.276,0.666,0.557,0.762
+DIAB,sex,Female,muse,174,0.167,0.414,0.728,0.631,0.804
+DIAB,sex,Male,qwen,126,0.159,0.214,0.7,0.581,0.82
+DIAB,sex,Male,muse,126,0.159,0.349,0.708,0.592,0.807
+DIAB,race,Mexican American,qwen,17,0.176,0.353,0.69,0.312,0.933
+DIAB,race,Mexican American,muse,17,0.176,0.529,0.786,0.643,0.906
+DIAB,race,Non-Hispanic Black,qwen,28,0.179,0.357,0.526,0.273,0.837
+DIAB,race,Non-Hispanic Black,muse,28,0.179,0.393,0.748,0.54,0.922
+DIAB,race,Non-Hispanic White,qwen,197,0.147,0.239,0.724,0.63,0.812
+DIAB,race,Non-Hispanic White,muse,197,0.147,0.365,0.69,0.579,0.782
+DIAB,race,Other,qwen,27,0.222,0.185,0.595,0.382,0.805
+DIAB,race,Other,muse,27,0.222,0.333,0.821,0.612,0.957
+DIAB,race,Other Hispanic,qwen,31,0.194,0.226,0.67,0.427,0.941
+DIAB,race,Other Hispanic,muse,31,0.194,0.484,0.717,0.49,0.875
+DIAB,edu3,<High school,qwen,38,0.316,0.474,0.702,0.55,0.843
+DIAB,edu3,<High school,muse,38,0.316,0.632,0.708,0.592,0.817
+DIAB,edu3,High school,qwen,57,0.193,0.298,0.541,0.381,0.714
+DIAB,edu3,High school,muse,57,0.193,0.421,0.633,0.42,0.794
+DIAB,edu3,Some college+,qwen,205,0.127,0.195,0.697,0.609,0.793
+DIAB,edu3,Some college+,muse,205,0.127,0.332,0.729,0.635,0.825
+DEPR,sex,Female,qwen,167,0.15,0.305,0.626,0.517,0.731
+DEPR,sex,Female,muse,167,0.15,0.413,0.704,0.616,0.788
+DEPR,sex,Male,qwen,133,0.098,0.075,0.544,0.456,0.641
+DEPR,sex,Male,muse,133,0.098,0.128,0.557,0.448,0.693
+DEPR,race,Mexican American,qwen,15,0.133,0.267,0.346,0.214,0.464
+DEPR,race,Mexican American,muse,15,0.133,0.533,0.192,0.077,0.323
+DEPR,race,Non-Hispanic Black,qwen,38,0.079,0.316,0.329,0.243,0.412
+DEPR,race,Non-Hispanic Black,muse,38,0.079,0.474,0.786,0.7,0.864
+DEPR,race,Non-Hispanic White,qwen,169,0.124,0.189,0.609,0.506,0.727
+DEPR,race,Non-Hispanic White,muse,169,0.124,0.231,0.667,0.552,0.778
+DEPR,race,Other,qwen,45,0.178,0.2,0.758,0.576,0.961
+DEPR,race,Other,muse,45,0.178,0.222,0.821,0.647,0.96
+DEPR,race,Other Hispanic,qwen,33,0.121,0.121,0.716,0.449,0.984
+DEPR,race,Other Hispanic,muse,33,0.121,0.333,0.595,0.308,0.87
+DEPR,edu3,<High school,qwen,32,0.156,0.438,0.715,0.475,0.879
+DEPR,edu3,<High school,muse,32,0.156,0.5,0.678,0.434,0.851
+DEPR,edu3,High school,qwen,62,0.21,0.226,0.552,0.426,0.706
+DEPR,edu3,High school,muse,62,0.21,0.371,0.703,0.563,0.853
+DEPR,edu3,Some college+,qwen,206,0.097,0.16,0.605,0.505,0.715
+DEPR,edu3,Some college+,muse,206,0.097,0.228,0.623,0.507,0.738

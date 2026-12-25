@@ -1,0 +1,4 @@
+﻿Outcome,"Brier, raw","Brier, Platt","AUC, raw","AUC, Platt","Mean p, raw","Mean p, Platt",Observed
+Hypertension,0.254,0.207,0.752,0.752,0.587,0.564,0.550
+Diabetes,0.176,0.120,0.760,0.760,0.249,0.156,0.163
+Depression,0.198,0.107,0.664,0.664,0.217,0.133,0.127

@@ -1,0 +1,50 @@
+Item,Checklist item,Reported in manuscript
+1,"Identify the study as developing, fine-tuning, and/or evaluating an LLM; task, target population, outcome",Title; Abstract; 1 Introduction
+2,Abstract follows TRIPOD-LLM for Abstracts,Abstract
+3a,"Healthcare context and rationale, with references to existing approaches and models",1 Introduction
+3b,"Target population and intended use of the LLM, intended users",1 Introduction; 4 Discussion
+4,"Study objectives; development, fine-tuning, or validation",1 Introduction (last paragraph)
+5a,Data sources and rationale,2.1 Data and outcomes
+5b,Data points and their distribution,2.1; 3.1; Table 1
+5c,Dates of oldest and newest text used in development and evaluation,2.1 (NHANES 2021-2023); 2.3 (no fine-tuning; prompts written by authors)
+5d,Pre-processing and quality checking across groups,2.1; 2.2
+5e,Handling of missing and imbalanced data,2.1; 2.2
+6a,"LLM name, version, and last date of training",2.3 Large language models (model cards cited)
+6b,"LLM development process, architecture, fine-tuning, alignment",2.3 (open-weight models used as released; no fine-tuning)
+6c,"Prompt engineering and inference settings (seed, temperature, max tokens)",2.3; Appendix A; Table S1
+6d,Initial and post-processed LLM output,"2.3 (raw response, first-token Yes/No, p_yes)"
+6e,"Classification rules, probability derivation, thresholds",2.3; 2.4
+7a,"Quality metrics of generative outputs (consistency, relevance, accuracy)",2.4; 3.3; Table S5 (answer distribution)
+7b,Relevance of metrics to downstream task and correlation with human evaluation,2.4; 4 Discussion (no human evaluation)
+7c,"Outcome definition, how predictions were calculated, evaluation metrics",2.3; 2.4
+7d,Qualifications of assessors if subjective interpretation,Not applicable (no human assessors)
+7e,"Comparison with other LLMs, humans, and benchmarks",2.2; 3.2; Table 2
+8a,Annotation guidelines and examples,Not applicable (no annotation)
+8b,Number of annotators and inter-annotator agreement,Not applicable (no annotation)
+8c,Background and experience of annotators,Not applicable (no annotation)
+9a,"Processes used during prompt design, curation, and selection",2.3; Appendix A
+9b,Data used to develop the prompts,2.3 (prompts written from variable definitions; no test data used)
+10,Preprocessing before summarisation,Not applicable (no summarisation task)
+11,Instruction tuning/alignment data and interface,Not applicable (no instruction tuning)
+12,"Compute, time, and cost required",2.3; Table 5 (runtime per 1000 calls)
+13,Ethics committee approval and consent,Declarations (NHANES ethics; public-use data)
+14a,Funding,Declarations (no funding)
+14b,Conflicts of interest,Declarations
+14c,Protocol access,Declarations (no protocol prepared)
+14d,Registration,Declarations (not registered)
+14e,Data availability,Declarations; Supplementary S5
+14f,Code availability,Declarations; Supplementary S5
+15,Patient and public involvement,Declarations (none)
+16a,"Flow of participant data, numbers with and without outcome",3.1; Table 1; Figure S1
+16b,Characteristics overall and by data source or setting,3.1; Table 1
+16c,Distribution of clinical variables between development and evaluation data,Table 1 (training vs test columns)
+16d,Numbers and events in each analysis,3.1; Table 1; Table 2
+17,LLM performance according to pre-specified metrics,3.2-3.5; Tables 2-4; Figures 1-7
+18,Results of any LLM updating,Not applicable (no fine-tuning or updating)
+19a,Overall interpretation including fairness,4 Discussion
+19b,"Limitations and effects on bias, uncertainty, generalisability",4 Discussion (limitations paragraph)
+19c,"Challenges in using data for the task: representation, missingness, harmonisation, bias",4 Discussion
+19d,"Intended use, input, end-user, level of autonomy/human oversight",4 Discussion (deployment considerations)
+19e,Assessment and handling of poor-quality or unavailable input data,4 Discussion
+19f,User interaction and required expertise,4 Discussion
+19g,Next steps for future research,4 Discussion (last paragraph)

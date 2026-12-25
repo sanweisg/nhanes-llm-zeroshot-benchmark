@@ -1,0 +1,10 @@
+﻿Outcome,Prompt,AUC,Weighted AUC,Brier,Accuracy,Balanced accuracy,Sensitivity,Specificity,Positive (%)
+Hypertension,Basic,0.752,0.762,0.254,0.690,0.678,0.800,0.556,64.0
+Hypertension,With definition,0.743,0.751,0.358,0.657,0.622,0.970,0.274,86.0
+Hypertension,Few-shot,0.738,0.765,0.262,0.690,0.674,0.830,0.519,67.3
+Diabetes,Basic,0.760,0.792,0.176,0.767,0.680,0.551,0.809,25.0
+Diabetes,With definition,0.783,0.800,0.195,0.677,0.708,0.755,0.661,40.7
+Diabetes,Few-shot,0.742,0.769,0.253,0.580,0.700,0.878,0.522,54.3
+Depression,Basic,0.664,0.645,0.198,0.770,0.610,0.395,0.824,20.3
+Depression,With definition,0.692,0.686,0.318,0.577,0.679,0.816,0.542,50.3
+Depression,Few-shot,0.737,0.753,0.259,0.693,0.667,0.632,0.702,34.0

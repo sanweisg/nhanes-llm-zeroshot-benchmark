@@ -1,0 +1,19 @@
+outcome,model,youden_thr,train_youden_bacc,test_bacc_youden,test_yes_youden
+HTN,Logistic,0.551,0.709,0.734,0.547
+HTN,Random forest,0.564,0.737,0.702,0.563
+HTN,XGBoost,0.6079999804496765,0.779,0.68,0.517
+HTN,LightGBM,0.595,0.773,0.7,0.517
+HTN,Qwen4-35B (basic),0.458,0.705,0.687,0.62
+HTN,Muse-30B (reasoning),0.5,,0.661,0.71
+DIAB,Logistic,0.151,0.727,0.726,0.377
+DIAB,Random forest,0.184,0.773,0.71,0.363
+DIAB,XGBoost,0.24400000274181366,0.834,0.682,0.247
+DIAB,LightGBM,0.223,0.834,0.674,0.28
+DIAB,Qwen4-35B (basic),0.012,0.73,0.678,0.6
+DIAB,Muse-30B (reasoning),0.5,,0.72,0.387
+DEPR,Logistic,0.126,0.672,0.704,0.46
+DEPR,Random forest,0.155,0.745,0.661,0.377
+DEPR,XGBoost,0.17100000381469727,0.836,0.599,0.3
+DEPR,LightGBM,0.161,0.824,0.622,0.313
+DEPR,Qwen4-35B (basic),0.037,0.688,0.608,0.417
+DEPR,Muse-30B (reasoning),0.5,,0.667,0.287

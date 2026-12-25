@@ -1,0 +1,10 @@
+outcome,comparison,auc1,auc2,z,p
+HTN,Logistic vs Qwen4,0.772,0.752,1.233,0.2175
+HTN,Logistic vs Muse,0.772,0.668,3.831,0.0001
+HTN,Qwen4 vs Muse,0.752,0.668,3.131,0.0017
+DIAB,Logistic vs Qwen4,0.799,0.76,1.45,0.1469
+DIAB,Logistic vs Muse,0.799,0.747,1.515,0.1297
+DIAB,Qwen4 vs Muse,0.76,0.747,0.369,0.7123
+DEPR,Logistic vs Qwen4,0.749,0.664,2.741,0.0061
+DEPR,Logistic vs Muse,0.749,0.676,1.541,0.1232
+DEPR,Qwen4 vs Muse,0.664,0.676,-0.295,0.7681

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+rep2021/*.xpt
+*.log
+.DS_Store

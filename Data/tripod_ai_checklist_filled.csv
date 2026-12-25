@@ -1,0 +1,53 @@
+Item,Checklist item,Reported in manuscript
+1,Identify the study as developing or evaluating a prediction model; target population; outcome,Title; Abstract; 1 Introduction
+2,Abstract follows TRIPOD+AI for Abstracts,Abstract
+3a,"Healthcare context and rationale, with references to existing models",1 Introduction
+3b,Target population and intended purpose/users,1 Introduction; 4 Discussion
+3c,Known health inequalities between sociodemographic groups,1 Introduction
+4,Study objectives; development or validation,1 Introduction (last paragraph)
+5a,"Data sources, rationale, representativeness",2.1 Data and outcomes
+5b,Dates of data collection,2.1 Data and outcomes (NHANES 2021-2023)
+6a,"Setting, number and location of centres",2.1 Data and outcomes
+6b,Eligibility criteria,2.1 Data and outcomes
+6c,Treatments received and how handled,2.1 Data and outcomes (antihypertensive use in outcome definition)
+7,Data pre-processing and quality checking,2.1; 2.2; Table 1
+8a,"Outcome definition, time horizon, assessment consistency",2.1 Data and outcomes
+8b,Qualifications of outcome assessors if subjective,Not applicable (survey measurements and self-report; no subjective adjudication)
+8c,Blinding of outcome assessment,Not applicable (public-use survey data; outcomes not adjudicated by authors)
+9a,Choice of initial predictors,2.1; 2.2
+9b,Definition and measurement of all predictors,2.1 Data and outcomes; Table 1
+9c,Qualifications of predictor assessors if subjective,Not applicable (measured or self-reported variables)
+10,Sample size and justification,2.1; 2.2; 4 Discussion (limitations)
+11,Missing data handling and reasons for omission,2.1 Data and outcomes
+12a,How data were used; partitioning,2.2 Data split and traditional models
+12b,"Handling of predictors (scaling, encoding)",2.2 Data split and traditional models
+12c,"Model type, rationale, building steps, hyperparameters, internal validation",2.2; 2.3; Table 2
+12d,Heterogeneity across clusters,Not applicable (no clustering; single-cycle survey with one-stage stratification)
+12e,Measures and plots used to evaluate performance,2.4 Metrics and statistical analysis; 3.2-3.5
+12f,Model updating,Not applicable (no model updating); calibration on a separate sample described in 2.4
+12g,How predictions were calculated for evaluation,2.3; 2.4; Appendix A
+13,Class imbalance methods,2.2; 2.4 (no resampling; class imbalance described)
+14,Fairness approaches and rationale,2.4; 3.5; Table 4
+15,Model output and classification threshold,2.3; 2.4
+16,Differences between development and evaluation data,2.2 (random split of the same cycle; no external validation)
+17,Ethical approval and consent,Declarations (NHANES ethics; NCHS IRB; public-use data)
+18a,Funding,Declarations (no funding)
+18b,Conflicts of interest,Declarations
+18c,Protocol availability,Declarations (no protocol prepared)
+18d,Registration,Declarations (not registered)
+18e,Data availability,Declarations; Supplementary S5
+18f,Code availability,Declarations; Supplementary S5
+19,Patient and public involvement,Declarations (none)
+20a,Participant flow and numbers with/without outcome,3.1; Table 1
+20b,"Characteristics overall and by data source, with missing data",3.1; Table 1
+20c,Comparison of predictor distribution between development and evaluation data,Section 2.2 (random split of the same analytic sample); Table 1
+21,Number of participants and events in each analysis,3.1; Table 1; Table 2
+22,Full prediction model specification for third-party use,2.2; 2.3; Supplementary S5 (code and prompts)
+23a,"Performance estimates with confidence intervals, including key subgroups",3.2-3.5; Tables 2-4; Figures 1-7
+23b,Heterogeneity in performance across clusters,Not applicable (no clusters)
+24,Results of any model updating,3.5 (Platt recalibration); Table 3
+25,Overall interpretation including fairness,4 Discussion
+26,"Limitations and effects on bias, uncertainty, generalisability",4 Discussion (limitations paragraph)
+27a,Assessment and handling of poor-quality or unavailable input data,4 Discussion (deployment considerations)
+27b,User interaction and required expertise,4 Discussion
+27c,Next steps for future research,4 Discussion (last paragraph)

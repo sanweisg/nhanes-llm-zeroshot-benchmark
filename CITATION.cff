@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or the derived data, please cite the repository and the associated manuscript."
+authors:
+  - family-names: Yan
+    given-names: Jinlu
+    affiliation: "School of Public Health, North China University of Science and Technology, Tangshan, Hebei, China"
+    email: jinlu@stu.ncst.edu.cn
+title: "Zero-shot prediction of NHANES outcomes by open-source LLMs: code and derived data"
+type: software
+license: MIT
+version: 1.0.0
+date-released: 2026-12-25
+keywords:
+  - large language models
+  - zero-shot prediction
+  - NHANES
+  - calibration
+  - benchmark

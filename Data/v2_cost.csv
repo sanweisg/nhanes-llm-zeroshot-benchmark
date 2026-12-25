@@ -1,0 +1,5 @@
+model,calls,total_seconds,sec_per_call,notes
+Qwen4-35B-A3B (IQ4_XS),2700.0,2446.0,0.91,3 prompts x 3 outcomes x 300; temp 0; max_tokens 4; port 8080
+Qwen4-35B-A3B calibration sample,900.0,718.0,0.8,basic prompt; 300 per outcome from training set
+"Muse-Glimmer-1.5-30B (Q3_K_XL, reasoning low)",900.0,24529.0,27.25,basic prompt; 3 outcomes x 300; max_tokens 600 (1 retry at 900); port 8081
+"GPU memory (llama-server, Muse Q3_K_XL)",,,,"nvidia-smi 11,143 MiB / 12,282 MiB"

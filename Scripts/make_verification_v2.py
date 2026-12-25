@@ -1,0 +1,110 @@
+# -*- coding: utf-8 -*-
+import pandas as pd, numpy as np
+from docx import Document
+from docx.shared import Pt, Cm
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml.ns import qn
+
+out = r"C:\Users\Administrator\Desktop\LLM_NHANES_投稿包\验证说明_论文来源_创新点_数据.docx"
+doc = Document(); sec = doc.sections[0]
+sec.page_width, sec.page_height = Cm(21.0), Cm(29.7)
+sec.left_margin = sec.right_margin = Cm(2.2); sec.top_margin = sec.bottom_margin = Cm(2.2)
+st = doc.styles['Normal']; st.font.name = 'Times New Roman'; st.font.size = Pt(10.5)
+st.element.rPr.rFonts.set(qn('w:eastAsia'), '宋体')
+
+def p(text, bold=False, size=10.5):
+    par = doc.add_paragraph(); par.paragraph_format.space_after = Pt(5)
+    r = par.add_run(text); r.font.name = 'Times New Roman'; r.font.size = Pt(size); r.bold = bold
+    r._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'), '宋体'); return par
+
+def h(text):
+    par = doc.add_paragraph(); par.paragraph_format.space_before = Pt(10); par.paragraph_format.space_after = Pt(3)
+    r = par.add_run(text); r.font.name = 'Times New Roman'; r.font.size = Pt(12); r.bold = True
+    r._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'), '宋体')
+
+t = doc.add_paragraph(); t.alignment = WD_ALIGN_PARAGRAPH.CENTER
+r = t.add_run('论文来源、创新点、包装与数据说明（v3，供第三方 AI 核验）'); r.bold = True; r.font.size = Pt(14); r.font.name = 'Times New Roman'
+r._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'), '宋体')
+p('稿件：Zero-Shot Prediction of Cardiometabolic and Mental Health Outcomes from National Survey Profiles by Open-Source Large Language Models: A Benchmark Against Traditional Machine Learning on NHANES 2021–2023', size=9.5)
+p('作者：闫锦路，华北理工大学公共卫生学院。本文件只陈述已发生的事实与已跑出的数字，未核实的推测会明确标注。v1 已按第三方审计意见废弃，本文件只对应 v2。', size=9.5)
+
+h('1. 一句话概括')
+p('用 NHANES 2021–2023 的 8 个个体特征写成文本，让两个本地开源 LLM 零样本判断高血压、糖尿病、抑郁，与在同一批 300 人测试集上训练的 4 个传统模型比较；LLM 用 Yes/No token 的对数概率得到连续评分，校准用训练集抽取的独立 300 人校准集。结论：Qwen4 在高血压、糖尿病上与 logistic 回归的 AUC 差置信区间包含 0，抑郁显著更低；Muse 在高血压显著更低；两个 LLM 都高估阳性，独立 Platt 校准改善 Brier 但不改变 AUC。')
+
+h('2. 想法怎么来的（时间线）')
+p('1) 用户要求：AI 相关、公开数据、单作者、目标 SCI 三区、不要数学公式。')
+p('2) 先后否掉两个题：Design-Weighted SHAP（太数学）；NHANES multiverse 分析（不像 AI 课题）。')
+p('3) 第三个题定为“LLM 零样本预测 NHANES 个体结局的基准评测”：数据现成、AI 相关、不需要公式、负结果也能成文。用户回复“要，开干”。')
+p('4) 原计划只跑 Qwen4；后加第二个模型 Muse-Glimmer-1.5-30B 作对照；Muse 使用标准 chat completions 带推理（reasoning_effort=low）。')
+p('5) v1 稿件完成后，第三方 AI 审计指出 6 项方法问题（吸烟变量命名、0/1 硬标签被当概率、糖尿病 HbA1c 目标泄漏、校准不独立、PHQ-9 不完整答卷计分、投稿包不完整）。v2 全部重做：换变量、去泄漏、加 logprob、独立校准集、规范传统模型编码。v1 数据与稿件作废。')
+
+h('3. 数据（全部公开，可下载复核）')
+p('来源：美国 CDC/NCHS 的 NHANES 2021–2023 周期（cycle L）。文件：DEMO_L、BPXO_L、BMX_L、GHB_L、DIQ_L、DPQ_L、BPQ_L、SMQ_L。')
+p('纳入：18 岁及以上成年人；按结局分别剔除 8 个特征或该结局缺失者。分析样本：高血压 4,963 人，糖尿病 5,005 人，抑郁 4,440 人（v2 合并文件 nhanes_analytic_2021_v2.csv）。')
+p('结局：高血压 = 现有示波法读数的平均收缩压 ≥130 mmHg 或平均舒张压 ≥80 mmHg，或 BPQ150=1；糖尿病 = HbA1c ≥6.5% 或 DIQ010=1；抑郁 = PHQ-9 ≥10，且只对九个条目全部回答者计分（7/9 记为缺失）。')
+p('8 个特征：RIDAGEYR、SEX、RIDRETH1（5 类）、EDU（5 类）、INDFMPIR、BMXBMI、BMXWAIST、SMOKE_CUR（当前吸烟 = SMQ020=1 且 SMQ040=1/2）。HbA1c、血压、PHQ-9 条目属于结局定义，不作为预测变量。')
+p('加权：WTMEC2YR 用于加权描述与加权 AUC；未做设计基础方差估计（已在局限中说明）。')
+p('测试集：每个结局按结局分层随机抽取 300 人（random_state=42），其余为训练集。测试集实测患病率：高血压 55.0%、糖尿病 16.3%、抑郁 12.7%；阳性数 165/49/38。')
+
+h('4. 模型与实验')
+p('传统模型（训练集训练，8 个特征）：logistic 回归（连续特征标准化、分类特征 one-hot）、随机森林、XGBoost、LightGBM；另加全阴基线和糖尿病两条确定性规则（HbA1c ≥6.5%；HbA1c ≥6.5% 或自报诊断）。')
+p('LLM：Qwen4-35B-A3B（UD-IQ4_XS 量化）关闭思考、温度 0、最多 4 token、请求 top-10 对数概率；Muse-Glimmer-1.5-30B（UD-Q3_K_XL 量化）推理强度 low、温度 0、最多 600 token（空回答以 900 重跑）、请求 top-20 对数概率、只评最终答案。均用 llama.cpp b13435 本地跑在 RTX 4080 Laptop 12GB。')
+p('提示词 3 种（仅 Qwen4）：基础、加结局定义、少样本（训练集 4 个带标签画像，2 阳 2 阴）。Muse 只跑基础提示。调用总数：Qwen4 3 结局 × 3 提示 × 300 人 = 2,700 次；Qwen4 校准集 900 次；Muse 3 结局 × 300 人 = 900 次。')
+p('连续评分：p_yes = exp(log p_Yes) / [exp(log p_Yes) + exp(log p_No)]，取首个回答位置的 top 对数概率。二分类回答按首词 Yes/No 解析。')
+p('指标：准确率、平衡准确率、敏感度、特异度、PPV、NPV、MCC、AUC、加权 AUC、Brier、判阳性率。AUC 95% CI 用 2,000 次 bootstrap；AUC 差值用同一批重抽样。校准：Platt 缩放，在训练集抽取的独立 300 人校准集上拟合，应用于测试集。')
+
+h('5. 主要结果（数字来自输出文件）')
+p('高血压 AUC：Logistic 0.772（95% CI 0.718–0.826），Qwen4 0.752（0.693–0.806），Muse 0.668（0.605–0.728）。Logistic−Qwen4 差 0.020（−0.014–0.052），Logistic−Muse 0.104（0.053–0.156）。')
+p('糖尿病 AUC：Logistic 0.799（0.736–0.860），Qwen4 0.760（0.680–0.828），Muse 0.747（0.663–0.822）。Logistic−Qwen4 差 0.039（−0.014–0.092），Logistic−Muse 0.052（−0.015–0.120）。')
+p('抑郁 AUC：Logistic 0.749（0.667–0.824），Qwen4 0.664（0.570–0.743），Muse 0.676（0.561–0.782）。Logistic−Qwen4 差 0.085（0.029–0.146），Logistic−Muse 0.073（−0.018–0.168）。')
+p('Brier：Qwen4 0.254/0.176/0.198，Logistic 0.192/0.114/0.101，Muse 0.320/0.303/0.267。')
+p('独立 Platt 校准（Qwen4）：Brier 0.254→0.207、0.176→0.120、0.198→0.107；平均预测概率 0.587→0.564、0.249→0.156、0.217→0.133；AUC 不变（0.752/0.760/0.664）。')
+p('判阳性率（0.5 阈值）：Qwen4 64.0%/25.0%/20.3%，Muse 71.0%/38.7%/28.7%，Logistic 61.3%/3.7%/0.0%，实测 55.0%/16.3%/12.7%。')
+p('提示词：Qwen4 AUC 高血压 基础 0.752、加定义 0.743、少样本 0.738；糖尿病 0.760、0.783、0.742；抑郁 0.664、0.692、0.737。加定义时阳性率高血压 86.0%、抑郁 50.3%。')
+p('年龄亚组：61–80 岁组高血压 Qwen4 88.3%、Muse 98.5% 判阳性（实测 73.7%）；糖尿病 Muse 55.7%（实测 23.0%）；抑郁 22.1%/27.0%（实测 10.7%）。')
+
+h('6. 创新点（区分实际贡献与叙事包装）')
+p('实际贡献：')
+p('a. 同一批 NHANES 个体、同一批 300 人测试集、同一组 8 个不含结局成分的特征，把两个本地开源 LLM 与 4 个训练模型放在同一套指标下比较（判别力、加权 AUC、Brier、敏感度/特异度、MCC、判阳性率）。')
+p('b. 用 Yes/No token 对数概率得到连续评分，避免把 0/1 硬标签当概率；并明确报告硬标签下 AUC 等于平衡准确率。')
+p('c. 独立校准集（训练集抽样）上的 Platt 校准：证明校准能改善 Brier 与平均预测概率，但不改变 AUC。')
+p('d. 预测变量剔除 HbA1c、血压、PHQ-9 条目，避免结局定义泄漏；糖尿病另给两条确定性规则作参照。')
+p('e. 系统测试提示词格式与年龄亚组的阳性率失真（老年组 88–99% 判高血压）。')
+p('不是创新（不要声称）：不是首次用 LLM 做健康预测；不是首次做 LLM 与 ML 比较；没有提出新模型、新算法、新数学方法；没有做因果推断；没有外部验证队列。')
+p('叙事包装：定位为“负结果/基准（benchmark）”研究，卖点是“LLM 能接近但不能超过训练模型；概率需校准；提示词与亚组会失真”，不写 first、novel、state-of-the-art。')
+
+h('7. 未声称与局限')
+p('1) 每个结局只做一次 300 人测试划分；亚组样本 77–137 人，估计不精确。')
+p('2) 只测两个开源模型、两种量化、零样本；未测微调、检索、闭源大模型。')
+p('3) 校准集每个结局 300 人、从训练集抽取；更大的校准样本会更稳定。')
+p('4) 仅 8 个可文本化且不含结局成分的特征；未纳入实验室面板与用药清单。')
+p('5) NHANES 横断面，不做因果；加权 AUC 未做设计基础方差估计。')
+p('6) 文献引 19 条，正文均有引用；没有“首次”类表述。')
+
+h('8. 核验清单（文件 → 数字）')
+p('工作目录：C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\nhanes_fairness')
+p('rep2021\\nhanes_analytic_2021_v2.csv；build_v2.py（生成脚本，含 SMOKE_CUR、完整 PHQ-9 计分、8 特征）。')
+p('test300_v2_HTN.csv / test300_v2_DIAB.csv / test300_v2_DEPR.csv（各 300 行，含 WTMEC2YR）。')
+p('traditional_baselines_v2.csv、traditional_v2_pred.csv（4 个传统模型 + 基线 + 规则）。')
+p('llm_v2_qwen4.csv（2,700 行，含 p_yes、finish_reason）；llm_v2_muse.csv（900 行，含 p_yes）；llm_v2_qwen_cal.csv（900 行校准集）。')
+p('v2_main_summary.csv、v2_auc_ci.csv、v2_calibration.csv、v2_subgroups.csv、v2_youden.csv、table1_characteristics_v2.csv。')
+p('投稿包：C:\\Users\\Administrator\\Desktop\\LLM_NHANES_投稿包（Manuscript、中文稿、Cover_Letter、Supplementary_Materials、Tables、Figures、Scripts、Data、journals.md）。')
+p('可复算校验：在 llm_v2_muse.csv 中按 outcome 排序取 p_yes，与 test300_v2_*.csv 的结局列算 AUC，应得 0.668 / 0.747 / 0.676；llm_v2_qwen4.csv 的 basic 行同法应得 0.752 / 0.760 / 0.664。')
+
+h('9. v3 增补分析（全部来自输出文件）')
+p('DeLong 检验（v2_delong.csv）：Qwen4 对 Logistic 的 p = 0.218（高血压）、0.147（糖尿病）、0.006（抑郁）；Muse 对 Logistic 的 p < 0.001、0.130、0.123；Qwen4 对 Muse 的 p = 0.002、0.712、0.768。')
+p('校准斜率（v2_calibration_slope.csv）：原始 Qwen4 为 0.214/0.253/0.149；Platt 后 1.112/1.148/1.003；Logistic 0.984/1.015/1.230。')
+p('平衡准确率与 Brier 的 bootstrap 95% CI（v2_bacc_brier_ci.csv）：Qwen4 平衡准确率 0.678（0.624–0.731）、0.680（0.606–0.756）、0.610（0.531–0.693）；Brier 0.254（0.212–0.299）、0.176（0.141–0.212）、0.198（0.158–0.238）。')
+p('决策曲线（v2_dca.csv）：阈值 0.30 时高血压净获益 Logistic 0.384、Qwen4 原始 0.358、Platt 0.357、Muse 0.367（全部治疗 0.357）；糖尿病 0.040、0.013、0.039、0.010；抑郁 −0.003、−0.039、0.000、−0.018。')
+p('少样本稳定性（v2_fewshot_stability_summary.csv）：三组随机示例下 AUC 均值 0.731（SD 0.010）、0.765（0.022）、0.701（0.035）；判阳率范围 67.3–79.0%、54.3–64.7%、34.0–61.7%；三组答案全一致比例 81.0%、79.7%、60.7%。')
+p('HbA1c 敏感性（v2_hba1c_sensitivity.csv，292 名有 HbA1c 的糖尿病测试对象）：Qwen4 AUC 0.762→0.941，Logistic 0.799→0.952，随机森林 0.792→0.975，XGBoost 0.784→0.962，LightGBM 0.771→0.963。Muse 未做 HbA1c 敏感性分析（按要求跳过）。')
+p('两个 8B 模型（v2_small_models_summary.csv）：Qwen3-8B AUC 0.618/0.704/0.616，Llama-3.1-8B-Instruct 0.654/0.723/0.622；判阳率 Qwen3-8B 75.0%/59.7%/55.0%，Llama 63.0%/56.0%/0.7%。')
+p('成本与延迟（v2_cost.csv）：Qwen4 2,700 次共 2,446 秒（0.91 秒/次）；Muse 900 次共 24,529 秒（27.25 秒/次）；Muse 运行时显存 11,143 MiB / 12,282 MiB。')
+p('报告规范：TRIPOD+AI（52 条，含子条目）与 TRIPOD-LLM（49 条）逐项对应表见补充材料表 S6、S7（tripod_ai_checklist_filled.csv、tripod_llm_checklist_filled.csv）。')
+p('图：figures_v3 下 7 幅图，均由科研绘图工作台 R 4.6.1 + ggplot2 4.0.3 的 make_figures_v3.R 生成，300 dpi TIFF + cairo_pdf。')
+p('配置：全部论文数据（含新增分析）均用原配置：llama.cpp b13435、温度 0、无投机解码、无 -fa、top-10 对数概率；未用 draft 加速跑论文数据。')
+p('外部验证（NHANES 2017–2018）未做，按要求暂缓；论文中未出现外部验证结果。')
+
+
+doc.save(out)
+print("saved", out)

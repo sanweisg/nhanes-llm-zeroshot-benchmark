@@ -1,0 +1,4 @@
+outcome,raw_brier,platt_brier,raw_auc,platt_auc,mean_p_raw,mean_p_platt,true
+HTN,0.254,0.207,0.752,0.752,0.587,0.564,0.55
+DIAB,0.176,0.12,0.76,0.76,0.249,0.156,0.163
+DEPR,0.198,0.107,0.664,0.664,0.217,0.133,0.127
