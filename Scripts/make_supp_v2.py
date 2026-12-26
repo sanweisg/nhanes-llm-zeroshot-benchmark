@@ -77,8 +77,8 @@ def table(d, df, caption, note=None, fs=7.6):
 sup = new_doc()
 para(sup, 'Supplementary Materials', 14, True, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False)
 para(sup, 'Zero-Shot Prediction of Cardiometabolic and Mental Health Outcomes from National Survey Profiles by Open-Source Large Language Models: A Benchmark Against Traditional Machine Learning on NHANES 2021–2023', 10.5, italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False)
-para(sup, 'Jinlu Yan, School of Public Health, North China University of Science and Technology', 10, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False)
-para(sup, 'Tables S1–S15 and prompt texts. S1: full metrics of Qwen4-35B for all outcome–prompt combinations. S2: independent calibration of Qwen4-35B basic-prompt scores. S3: sex subgroups. S4: Youden thresholds and balanced accuracy. S5: answer distribution of Muse-30B. S6: TRIPOD+AI checklist. S7: TRIPOD-LLM checklist. S8: HbA1c sensitivity analysis. S9: few-shot stability across three example sets. S10: two 8B models. S11: DeLong tests. S12: calibration slope and intercept. S13: subgroup performance by sex, education and race/ethnicity. S14: bootstrap confidence intervals for balanced accuracy and Brier score. S15: decision curve net benefit.', 10, indent=False)
+para(sup, 'Jinlu Yan, ORCID 0009-0002-5072-3509, School of Public Health, North China University of Science and Technology', 10, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False)
+para(sup, 'Tables S1–S21 and prompt texts. S1: full metrics of Qwen4-35B for all outcome–prompt combinations. S2: independent calibration of Qwen4-35B basic-prompt scores. S3: sex subgroups. S4: Youden thresholds and balanced accuracy. S5: answer distribution of Muse-30B. S6: TRIPOD+AI checklist. S7: TRIPOD-LLM checklist. S8: HbA1c sensitivity analysis. S9: few-shot stability across three example sets. S10: two 8B models. S11: DeLong tests. S12: calibration slope and intercept. S13: subgroup performance by sex, education and race/ethnicity. S14: bootstrap confidence intervals for balanced accuracy and Brier score. S15: decision curve net benefit. S16: external validation in NHANES 2017–2018. S17: stability of trained models across 20 random test splits. S18: calibration slopes for Muse-30B and the two 8B models. S19: DeLong tests for the 8B models. S20: full-sample evaluation. S21: full-sample DeLong tests.', 10, indent=False)
 
 rows = []
 for o in ["HTN", "DIAB", "DEPR"]:
@@ -125,7 +125,7 @@ hb = pd.read_csv(os.path.join(BASE, "v2_hba1c_sensitivity.csv"))
 hb = hb[["model", "auc", "bacc", "brier", "yes_rate"]].copy()
 hb.columns = ["Model", "AUC", "Balanced accuracy", "Brier", "Positive (%)"]
 hb["AUC"] = hb["AUC"].map(lambda x: fmt(x)); hb["Balanced accuracy"] = hb["Balanced accuracy"].map(lambda x: fmt(x)); hb["Brier"] = hb["Brier"].map(lambda x: fmt(x)); hb["Positive (%)"] = hb["Positive (%)"].map(lambda x: fmt(x * 100, 1))
-table(sup, hb, 'Table S8. HbA1c sensitivity analysis for diabetes (292 test respondents with HbA1c measured).', 'Note. HbA1c was added to the eight features; trained models were refitted and Qwen4-35B was queried again. Comparisons use the same 292 respondents.', fs=7.2)
+table(sup, hb, 'Table S8. HbA1c sensitivity analysis for diabetes (292 test respondents with HbA1c measured).', 'Note. HbA1c was added to the eight features; trained models were refitted and both Qwen4-35B and Muse-30B were queried again on the same 292 respondents.', fs=7.2)
 
 fs_sum = pd.read_csv(os.path.join(BASE, "v2_fewshot_stability_summary.csv"))
 fs_sum["exampleset"] = fs_sum["exampleset"].replace({"seed42 (main)": "Seed 42 (main)", "s101": "Seed 101", "s202": "Seed 202"})
@@ -177,6 +177,65 @@ for c in ["treat_all", "treat_none", "Logistic", "Qwen_raw", "Qwen_Platt", "Muse
 dc_tab.columns = ["Outcome", "Threshold", "Treat all", "Treat none", "Logistic", "Qwen4 raw", "Qwen4 Platt", "Muse-30B"]
 table(sup, dc_tab, 'Table S15. Net benefit at each threshold probability (decision curve analysis).', 'Note. Net benefit = TP/n - FP/n x threshold/(1 - threshold).', fs=7.0)
 
+# Table S16: external validation 2017-2018
+ext_t = pd.read_csv(os.path.join(BASE, "external_2017_traditional.csv"))
+ext_q = pd.read_csv(os.path.join(BASE, "external_2017_qwen_summary.csv"))
+rows = []
+for o in ["HTN", "DIAB", "DEPR"]:
+    for m in ["Logistic", "Random forest", "XGBoost", "LightGBM"]:
+        r = ext_t[(ext_t.outcome == o) & (ext_t.model == m)].iloc[0]
+        rows.append([outlab[o], m, fmt(r.auc), fmt(r.bacc), fmt(r.brier), fmt(r.yes_rate * 100, 1)])
+    r = ext_q[ext_q.outcome == o].iloc[0]
+    rows.append([outlab[o], "Qwen4-35B", f"{r.auc:.3f} ({r.auc_lo:.3f}–{r.auc_hi:.3f})", fmt(r.bacc), fmt(r.brier), fmt(r.yes_rate * 100, 1)])
+    if os.path.exists(os.path.join(BASE, "external_2017_muse_summary.csv")):
+        ext_m = pd.read_csv(os.path.join(BASE, "external_2017_muse_summary.csv"))
+        if len(ext_m) == 3:
+            rm = ext_m[ext_m.outcome == o].iloc[0]
+            rows.append([outlab[o], "Muse-30B", f"{rm.auc:.3f} ({rm.auc_lo:.3f}–{rm.auc_hi:.3f})", fmt(rm.bacc), fmt(rm.brier), fmt(rm.yes_rate * 100, 1)])
+ext_tab = pd.DataFrame(rows, columns=["Outcome", "Model", "AUC (95% CI)", "Balanced accuracy", "Brier", "Positive (%)"])
+table(sup, ext_tab, 'Table S16. External validation in NHANES 2017–2018 (300 respondents per outcome).', 'Note. Models were trained on the 2021–2023 training set and applied unchanged. Qwen4-35B answered the basic prompt zero-shot; Muse-30B answered it with low reasoning effort. Observed prevalence: hypertension 56.0%, diabetes 19.0%, depression 8.7%.', fs=7.2)
+
+
+
+# ---------- S17-S19: added robustness analyses ----------
+ms = pd.read_csv(os.path.join(BASE, "v2_multisplit_traditional_agg.csv"))
+ms["outcome"] = ms["outcome"].map(outlab)
+ms_tab = ms.copy()
+for c in ["auc_mean", "auc_sd", "auc_min", "auc_max", "bacc_mean", "brier_mean"]: ms_tab[c] = ms_tab[c].map(lambda x: fmt(x))
+ms_tab.columns = ["Outcome", "Model", "AUC mean", "AUC SD", "AUC min", "AUC max", "Balanced accuracy mean", "Brier mean"]
+table(sup, ms_tab, 'Table S17. Stability of the trained models across 20 random 300-person test splits.', 'Note. Each split was stratified by the outcome; models were refitted on the remaining respondents. The main analysis used seed 42.', fs=7.4)
+
+ce = pd.read_csv(os.path.join(BASE, "v2_calibration_slope_extra.csv"))
+ce["outcome"] = ce["outcome"].map(outlab)
+ce_tab = ce.copy()
+for c in ["cal_intercept", "cal_slope", "citl"]: ce_tab[c] = ce_tab[c].map(lambda x: fmt(x))
+ce_tab.columns = ["Outcome", "Model", "Calibration intercept", "Calibration slope", "Calibration-in-the-large"]
+table(sup, ce_tab, 'Table S18. Calibration intercept, slope and calibration-in-the-large for Muse-30B and the two 8B models.', 'Note. Raw scores on the 300-person test sets; logistic regression is repeated for reference. Calibration slope from a logistic model of the outcome on the logit of the predicted probability.', fs=7.4)
+
+d8 = pd.read_csv(os.path.join(BASE, "v2_delong_8b.csv"))
+d8["outcome"] = d8["outcome"].map(outlab)
+d8_tab = d8.copy()
+for c in ["auc1", "auc2", "z", "p"]: d8_tab[c] = d8_tab[c].map(lambda x: fmt(x, 4) if x < 0.001 else fmt(x))
+d8_tab.columns = ["Outcome", "Comparison", "AUC 1", "AUC 2", "z", "p"]
+table(sup, d8_tab, 'Table S19. DeLong tests for the two 8B models against logistic regression.', 'Note. Test sets of 300 respondents; Qwen3-8B and Llama-3.1-8B-Instruct used the basic prompt.', fs=7.4)
+
+# ---------- S20-S21: full-sample evaluation ----------
+fs = pd.read_csv(os.path.join(BASE, "v2_fullsample_summary.csv"))
+fs["outcome"] = fs["outcome"].map(outlab)
+fs_tab = fs[["outcome", "model", "n", "auc", "auc_lo", "auc_hi", "auc_w", "auc_w_lo", "auc_w_hi", "bacc", "brier", "yes_rate", "true_rate"]].copy()
+for c in ["auc", "auc_lo", "auc_hi", "auc_w", "auc_w_lo", "auc_w_hi", "bacc", "brier", "yes_rate", "true_rate"]:
+    fs_tab[c] = fs_tab[c].map(lambda x: fmt(x))
+fs_tab["n"] = fs_tab["n"].astype(str)
+fs_tab.columns = ["Outcome", "Model", "n", "AUC", "AUC low", "AUC high", "Weighted AUC", "wAUC low", "wAUC high", "Balanced accuracy", "Brier", "Positive rate", "Observed rate"]
+table(sup, fs_tab, 'Table S20. Full-sample evaluation: Qwen4-35B zero-shot against five-fold out-of-fold predictions of the trained models.', 'Note. AUC CIs from 1,000 bootstrap resamples; weighted AUC (WTMEC2YR) CIs from balanced repeated replication (64 replicates, Fay 0.5) using SDMVSTRA and SDMVPSU. Balanced accuracy, positive rate and observed rate use the 0.5 threshold.', fs=6.6)
+
+fdel = pd.read_csv(os.path.join(BASE, "v2_fullsample_delong.csv"))
+fdel["outcome"] = fdel["outcome"].map(outlab)
+fdel_tab = fdel.copy()
+for c in ["auc1", "auc2", "z"]: fdel_tab[c] = fdel_tab[c].map(lambda x: fmt(x, 3))
+fdel_tab["p"] = fdel_tab["p"].map(lambda x: "<0.001" if x < 0.001 else fmt(x, 4))
+fdel_tab.columns = ["Outcome", "Comparison", "AUC 1", "AUC 2", "z", "p"]
+table(sup, fdel_tab, 'Table S21. DeLong tests on the full analytic samples.', 'Note. Trained models use out-of-fold predictions; Qwen4-35B uses the basic prompt.', fs=7.4)
 
 h1(sup, 'Prompt texts')
 para(sup, 'Basic prompt (Qwen4 and Muse): “You are a health survey assistant. Based on the respondent profile below, predict whether this person has {hypertension | diabetes | depression}. Reply with exactly one word: Yes or No. Age: … Sex: … Race/ethnicity: … Education: … Income-to-poverty ratio: … BMI: … Waist circumference: … cm Current smoker: … Answer:”', indent=False)
@@ -193,10 +252,11 @@ para(cl, 'Dear Editor,', 11, indent=False)
 para(cl, 'We submit the manuscript “Zero-Shot Prediction of Cardiometabolic and Mental Health Outcomes from National Survey Profiles by Open-Source Large Language Models: A Benchmark Against Traditional Machine Learning on NHANES 2021–2023” for consideration as an Original Research article.', 11)
 para(cl, 'The study compares two open-source LLMs (Qwen4-35B-A3B and Muse-Glimmer-1.5-30B) with logistic regression, random forest, XGBoost and LightGBM for predicting hypertension, diabetes and depression from NHANES 2021–2023 profiles (300 test respondents per outcome). The eight predictors exclude HbA1c, blood pressure and PHQ-9 items because each is part of an outcome definition. LLM scores were derived from the log-probabilities of the Yes and No tokens, and calibration was fitted on a separate calibration sample drawn from the training set.', 11)
 para(cl, 'Qwen4 with a basic prompt reached AUC 0.752 for hypertension, 0.760 for diabetes and 0.664 for depression, against 0.772, 0.799 and 0.749 for logistic regression. The AUC difference from logistic regression was 0.020 (95% CI −0.014 to 0.052) for hypertension, 0.039 (−0.014 to 0.092) for diabetes and 0.085 (0.029–0.146) for depression. Muse-30B reached 0.668, 0.747 and 0.676. Both LLMs over-predicted positive cases (Qwen4: 64.0%, 25.0% and 20.3% positive against observed 55.0%, 16.3% and 12.7%). Platt scaling on an independent calibration sample reduced Qwen4 Brier scores from 0.254, 0.176 and 0.198 to 0.207, 0.120 and 0.107 without changing AUC. Prompt wording changed positive rates more than AUC. Additional analyses tested AUC differences with the DeLong test, calibration slope and intercept, decision curves, subgroup balanced accuracy, few-shot stability across three example sets, an HbA1c sensitivity analysis, and two 8B models (Qwen3-8B and Llama-3.1-8B-Instruct). TRIPOD+AI and TRIPOD-LLM checklists are provided as Supplementary Tables S6 and S7.', 11)
-para(cl, 'The study uses public, de-identified data, reports all results on the same 300-person test sets, and provides the analytic dataset, per-respondent model outputs, derived tables, figures and analysis scripts in the submission package. The manuscript is not under consideration elsewhere. The author declares no competing interests and no specific funding. AI tools were used for analysis design, code and language editing, as stated in the manuscript.', 11)
+para(cl, 'The study uses public, de-identified data, reports all results on the same 300-person test sets, and makes the analytic dataset, per-respondent model outputs, derived tables, figures and analysis scripts available from the corresponding author on reasonable request. The manuscript is not under consideration elsewhere. The author declares no competing interests and no specific funding. AI tools were used for analysis design, code and language editing, as stated in the manuscript.', 11)
 para(cl, 'Thank you for your consideration.', 11, indent=False)
 para(cl, 'Sincerely,', 11, indent=False)
 para(cl, 'Jinlu Yan', 11, True, indent=False)
+para(cl, 'ORCID: 0009-0002-5072-3509', 10.5, indent=False)
 para(cl, 'School of Public Health, North China University of Science and Technology, Tangshan, Hebei, China', 10.5, indent=False)
 para(cl, 'Email: jinlu@stu.ncst.edu.cn', 10.5, indent=False)
 cl.save(os.path.join(PKG, "Cover_Letter.docx"))
