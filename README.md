@@ -55,7 +55,7 @@ Python 3.12 with pandas 2.3, numpy, scikit-learn 1.9, xgboost 3.4, lightgbm 4.7,
 
 ## Notes
 
-- External validation used NHANES 2017–2018 (cycle J) with 300 respondents per outcome; trained models were applied unchanged and Qwen4-35B answered the basic prompt zero-shot. Muse-30B was not run on the external sample.
+- External validation used NHANES 2017–2018 (cycle J) with 300 respondents per outcome; trained models were applied unchanged and Qwen4-35B answered the basic prompt zero-shot. Muse-30B was also run on the external sample with the basic prompt and low reasoning effort (AUC 0.656, 0.660 and 0.525).
 - The HbA1c sensitivity analysis was run for Qwen4-35B, Muse-30B and the four trained models on the 292 test respondents with HbA1c measured.
 - Subgroup estimates are descriptive; no design-based variance estimation was performed.
 
