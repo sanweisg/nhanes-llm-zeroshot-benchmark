@@ -124,10 +124,12 @@ T3 = pd.DataFrame(rows, columns=['Outcome', 'Prompt', 'AUC', 'Weighted AUC', 'Br
 
 rows = []
 for _, r in ci.iterrows():
-    rows.append([outlab[r.outcome], f"{r.logistic:.3f} ({r.logistic_lo:.3f}–{r.logistic_hi:.3f})",
-                 f"{r.qwen:.3f} ({r.qwen_lo:.3f}–{r.qwen_hi:.3f})", f"{r.muse:.3f} ({r.muse_lo:.3f}–{r.muse_hi:.3f})",
-                 f"{r.log_minus_qwen:.3f} ({r.lq_lo:.3f}–{r.lq_hi:.3f})", f"{r.log_minus_muse:.3f} ({r.lm_lo:.3f}–{r.lm_hi:.3f})",
-                 f"{r.qwen_minus_muse:.3f} ({r.qm_lo:.3f}–{r.qm_hi:.3f})"])
+    def ci2(lo, hi):
+        return (f"{lo:.3f} to {hi:.3f}").replace("-", "\u2212")
+    rows.append([outlab[r.outcome], f"{r.logistic:.3f} ({ci2(r.logistic_lo, r.logistic_hi)})",
+                 f"{r.qwen:.3f} ({ci2(r.qwen_lo, r.qwen_hi)})", f"{r.muse:.3f} ({ci2(r.muse_lo, r.muse_hi)})",
+                 f"{r.log_minus_qwen:.3f} ({ci2(r.lq_lo, r.lq_hi)})", f"{r.log_minus_muse:.3f} ({ci2(r.lm_lo, r.lm_hi)})",
+                 f"{r.qwen_minus_muse:.3f} ({ci2(r.qm_lo, r.qm_hi)})"])
 T4 = pd.DataFrame(rows, columns=['Outcome', 'Logistic AUC (95% CI)', 'Qwen4 AUC (95% CI)', 'Muse AUC (95% CI)', 'Logistic − Qwen4', 'Logistic − Muse', 'Qwen4 − Muse'])
 
 rows = []
