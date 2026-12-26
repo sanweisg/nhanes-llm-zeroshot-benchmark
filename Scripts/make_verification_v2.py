@@ -40,7 +40,7 @@ p('5) v1 稿件完成后，第三方 AI 审计指出 6 项方法问题（吸烟�
 
 h('3. 数据（全部公开，可下载复核）')
 p('来源：美国 CDC/NCHS 的 NHANES 2021–2023 周期（cycle L）。文件：DEMO_L、BPXO_L、BMX_L、GHB_L、DIQ_L、DPQ_L、BPQ_L、SMQ_L。')
-p('纳入：18 岁及以上成年人；按结局分别剔除 8 个特征或该结局缺失者。分析样本：高血压 4,963 人，糖尿病 5,005 人，抑郁 4,440 人（v2 合并文件 nhanes_analytic_2021_v2.csv）。')
+p('纳入：20 岁及以上成年人（教育程度只对 20 岁及以上者记录，18–19 岁 273 人因教育缺失被排除）；按结局分别剔除 8 个特征或该结局缺失者。分析样本：高血压 4,963 人，糖尿病 5,005 人，抑郁 4,440 人（v2 合并文件 nhanes_analytic_2021_v2.csv）。')
 p('结局：高血压 = 现有示波法读数的平均收缩压 ≥130 mmHg 或平均舒张压 ≥80 mmHg，或 BPQ150=1；糖尿病 = HbA1c ≥6.5% 或 DIQ010=1；抑郁 = PHQ-9 ≥10，且只对九个条目全部回答者计分（7/9 记为缺失）。')
 p('8 个特征：RIDAGEYR、SEX、RIDRETH1（5 类）、EDU（5 类）、INDFMPIR、BMXBMI、BMXWAIST、SMOKE_CUR（当前吸烟 = SMQ020=1 且 SMQ040=1/2）。HbA1c、血压、PHQ-9 条目属于结局定义，不作为预测变量。')
 p('加权：WTMEC2YR 用于加权描述与加权 AUC；未做设计基础方差估计（已在局限中说明）。')
@@ -104,7 +104,7 @@ p('成本与延迟（v2_cost.csv）：Qwen4 2,700 次共 2,446 秒（0.91 秒/�
 p('报告规范：TRIPOD+AI（52 条，含子条目）与 TRIPOD-LLM（49 条）逐项对应表见补充材料表 S6、S7（tripod_ai_checklist_filled.csv、tripod_llm_checklist_filled.csv）。')
 p('图：figures_v4 下 7 幅图（每幅含 PDF、300 dpi TIFF 与预览 PNG），均由科研绘图工作台自带 R 4.6.1 + ggplot2 4.0.3 的 make_figures_v4.R 生成；v4 为重新设计的期刊风格版（统一配色、Arial 字体、去边框的横向森林图式图 1、哑铃图式图 4），图中数字与 v3 完全相同。')
 p('配置：全部论文数据（含新增分析）均用原配置：llama.cpp b13435、温度 0、无投机解码、无 -fa、top-10 对数概率；未用 draft 加速跑论文数据。')
-p('全样本评估（v2_fullsample_summary.csv，Qwen4 14,408 次调用全部 stop；传统模型 5 折折外预测）：AUC Qwen4 0.739/0.735/0.657，Logistic 0.767/0.792/0.701，RF 0.761/0.791/0.698，XGB 0.752/0.781/0.676，LGB 0.749/0.781/0.663；DeLong（Logistic vs Qwen4）p 均 <0.001（差值 0.028/0.057/0.044）。加权 AUC（BRR，64 次重复，Fay 0.5）Qwen4 0.749/0.764/0.639，Logistic 0.780/0.812/0.681，区间不重叠。数据在 llm_fullsample_qwen4.csv、traditional_oof_fullsample.csv、v2_fullsample_summary.csv、v2_fullsample_delong.csv。')
+p('全样本评估（v2_fullsample_summary.csv，Qwen4 14,408 次调用全部 stop；传统模型 5 折折外预测）：AUC Qwen4 0.739/0.735/0.657，Logistic 0.767/0.792/0.701，RF 0.761/0.791/0.698，XGB 0.752/0.781/0.676，LGB 0.749/0.781/0.663；DeLong（Logistic vs Qwen4）p 均 <0.001（差值 0.028/0.057/0.044）。加权 AUC（BRR，64 次重复，Fay 0.5）Qwen4 0.749/0.764/0.639，Logistic 0.780/0.812/0.681；配对差值（Qwen4−Logistic）−0.031/−0.048/−0.042，95% CI 均不含 0。数据在 llm_fullsample_qwen4.csv、traditional_oof_fullsample.csv、v2_fullsample_summary.csv、v2_fullsample_delong.csv。')
 p('外部验证（NHANES 2017–2018，每结局 300 人，seed 42）：传统模型用 2021–2023 训练集拟合并原样应用，Qwen4 用基础提示零样本作答（900 次调用，724 秒）。AUC：Logistic 0.801/0.740/0.712，Qwen4 0.756（0.698–0.811）/0.651（0.577–0.724）/0.646（0.527–0.763）；DeLong p（Logistic vs Qwen4）= 0.006/<0.001/0.159。观测患病率 56.0%/19.0%/8.7%。数据在 rep2017/nhanes_analytic_2017_v2.csv、test300_2017_*.csv、external_2017_*.csv、llm_external_2017_qwen4.csv。Muse 未做外部验证。')
 
 
