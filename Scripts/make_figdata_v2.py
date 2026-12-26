@@ -23,7 +23,7 @@ pd.DataFrame(rows).to_csv("fig3_posrate_v2.csv", index=False)
 
 sg = pd.read_csv("v2_subgroups.csv")
 a = sg[sg.group == "ageg"].copy()
-a["age_label"] = a.level.replace({"(17, 40]": "18-40", "(40, 60]": "41-60", "(60, 80]": "61-80"})
+a["age_label"] = a.level.replace({"(17, 40]": "20-40", "(40, 60]": "41-60", "(60, 80]": "61-80"})
 rows = []
 for _, r in a.iterrows():
     rows.append(dict(outcome=r.outcome, age=r.age_label, series=r.model, rate=r.pred_rate))

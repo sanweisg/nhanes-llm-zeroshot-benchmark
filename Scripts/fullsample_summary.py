@@ -45,7 +45,8 @@ def brr_auc(y, p, w, strata, psu, R=64, r=0.5, seed=7):
             mult[idx] = 1 + r * sign
         reps.append(roc_auc_score(y, p, sample_weight=w * mult))
     reps = np.array(reps)
-    var = np.sum((reps - est) ** 2) / (R * (1 + r) ** 2)
+    # Fay's BRR variance: 1/(R (1-eps)^2) sum (theta_r - theta)^2, replicate weights eps and (2-eps)
+    var = np.sum((reps - est) ** 2) / (R * (1 - r) ** 2)
     se = np.sqrt(var)
     return est, est - 1.96 * se, est + 1.96 * se, se
 
@@ -65,7 +66,10 @@ for o in ["HTN", "DIAB", "DEPR"]:
         s = oof[(oof.outcome == o) & (oof.model == m)].set_index("SEQN").loc[d.SEQN]
         series[m] = s.p.values
     for name, p in series.items():
-        pred = (p >= 0.5).astype(int)
+        if name == "Qwen4-35B":
+            pred = qs.pred.values.astype(int)
+        else:
+            pred = (p >= 0.5).astype(int)
         aucs = []
         for _ in range(1000):
             i = rng.integers(0, len(y), len(y))
@@ -84,6 +88,33 @@ for o in ["HTN", "DIAB", "DEPR"]:
     l = np.array([[1, -1]]); z = (aucs[0] - aucs[1]) / np.sqrt((l @ cov @ l.T)[0, 0])
     drows.append(dict(outcome=o, comparison="Logistic vs Qwen4-35B", auc1=aucs[0], auc2=aucs[1], z=z, p=2 * stats.norm.sf(abs(z))))
 r = pd.DataFrame(rows); r.to_csv("v2_fullsample_summary.csv", index=False)
+
+# paired difference in survey-weighted AUC (Qwen4 - logistic), Fay BRR, 64 replicates
+drows_w = []
+for o in ["HTN", "DIAB", "DEPR"]:
+    d = df.dropna(subset=feats + [o, "WTMEC2YR"]).reset_index(drop=True)
+    y = d[o].astype(int).values
+    qs = q[q.outcome == o].set_index("SEQN").loc[d.SEQN]
+    lg = oof[(oof.outcome == o) & (oof.model == "Logistic")].set_index("SEQN").loc[d.SEQN]
+    w = d.WTMEC2YR.values; strata = d.SDMVSTRA.values; psu = d.SDMVPSU.values
+    rng2 = np.random.default_rng(7)
+    est = roc_auc_score(y, qs.p_yes.values, sample_weight=w) - roc_auc_score(y, lg.p.values, sample_weight=w)
+    reps = []
+    for _ in range(64):
+        mult = np.ones(len(y))
+        for h in np.unique(strata):
+            idx = strata == h
+            psus = np.unique(psu[idx])
+            if len(psus) < 2: continue
+            chosen = rng2.choice(psus, size=len(psus), replace=False)
+            sign = np.where(psu[idx] == chosen[0], 1.0, -1.0)
+            mult[idx] = 1 + 0.5 * sign
+        reps.append(roc_auc_score(y, qs.p_yes.values, sample_weight=w * mult) - roc_auc_score(y, lg.p.values, sample_weight=w * mult))
+    reps = np.array(reps)
+    se = np.sqrt(np.sum((reps - est) ** 2) / (64 * (1 - 0.5) ** 2))
+    drows_w.append(dict(outcome=o, diff=est, lo=est - 1.96 * se, hi=est + 1.96 * se, se=se))
+pd.DataFrame(drows_w).to_csv("v2_fullsample_brr_diff.csv", index=False)
+print(pd.DataFrame(drows_w).round(4).to_string(index=False))
 pd.DataFrame(drows).to_csv("v2_fullsample_delong.csv", index=False)
 print(r.round(3).to_string(index=False))
 print(pd.DataFrame(drows).round(4).to_string(index=False))

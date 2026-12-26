@@ -1,10 +1,10 @@
 ﻿Outcome,"Age, years",n,Observed positive (%),Qwen4 positive (%),Muse positive (%),Qwen4 balanced accuracy,Muse balanced accuracy
-Hypertension,18–40,77,23.4,13.0,20.8,0.524,0.582
+Hypertension,20–40,77,23.4,13.0,20.8,0.524,0.582
 Hypertension,41–60,86,53.5,70.9,72.1,0.532,0.543
 Hypertension,61–80,137,73.7,88.3,98.5,0.609,0.509
-Diabetes,18–40,93,3.2,11.8,14.0,0.783,0.944
+Diabetes,20–40,93,3.2,11.8,14.0,0.783,0.944
 Diabetes,41–60,85,21.2,30.6,41.2,0.729,0.697
 Diabetes,61–80,122,23.0,31.1,55.7,0.599,0.625
-Depression,18–40,87,17.2,18.4,33.3,0.550,0.621
+Depression,20–40,87,17.2,18.4,33.3,0.550,0.621
 Depression,41–60,91,11.0,19.8,26.4,0.614,0.633
 Depression,61–80,122,10.7,22.1,27.0,0.677,0.736

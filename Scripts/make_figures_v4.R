@@ -148,7 +148,7 @@ save_all(p4, "Figure4_positive_rate", 160, 88)
 # ---------------- Figure 5: age subgroup ----------------
 d4 <- read.csv("fig4_age_v2.csv")
 d4$outcome <- factor(d4$outcome, levels = c("HTN", "DIAB", "DEPR"), labels = out_lab)
-d4$age <- factor(d4$age, levels = c("18-40", "41-60", "61-80"))
+d4$age <- factor(d4$age, levels = c("20-40", "41-60", "61-80"))
 d4$series <- factor(d4$series, levels = c("Observed", "qwen", "muse"), labels = c("Observed", "Qwen4-35B", "Muse-30B"))
 p5 <- ggplot(d4, aes(x = age, y = rate * 100, colour = series, group = series, linetype = series)) +
   geom_line(linewidth = 0.6) +
