@@ -102,7 +102,7 @@ p('HbA1c 敏感性（v2_hba1c_sensitivity.csv，292 名有 HbA1c 的糖尿病测
 p('两个 8B 模型（v2_small_models_summary.csv）：Qwen3-8B AUC 0.618/0.704/0.616，Llama-3.1-8B-Instruct 0.654/0.723/0.622；判阳率 Qwen3-8B 75.0%/59.7%/55.0%，Llama 63.0%/56.0%/0.7%。')
 p('成本与延迟（v2_cost.csv）：Qwen4 2,700 次共 2,446 秒（0.91 秒/次）；Muse 900 次共 24,529 秒（27.25 秒/次）；Muse 运行时显存 11,143 MiB / 12,282 MiB。')
 p('报告规范：TRIPOD+AI（52 条，含子条目）与 TRIPOD-LLM（49 条）逐项对应表见补充材料表 S6、S7（tripod_ai_checklist_filled.csv、tripod_llm_checklist_filled.csv）。')
-p('图：figures_v3 下 7 幅图，均由科研绘图工作台 R 4.6.1 + ggplot2 4.0.3 的 make_figures_v3.R 生成，300 dpi TIFF + cairo_pdf。')
+p('图：figures_v4 下 7 幅图（每幅含 PDF、300 dpi TIFF 与预览 PNG），均由科研绘图工作台自带 R 4.6.1 + ggplot2 4.0.3 的 make_figures_v4.R 生成；v4 为重新设计的期刊风格版（统一配色、Arial 字体、去边框的横向森林图式图 1、哑铃图式图 4），图中数字与 v3 完全相同。')
 p('配置：全部论文数据（含新增分析）均用原配置：llama.cpp b13435、温度 0、无投机解码、无 -fa、top-10 对数概率；未用 draft 加速跑论文数据。')
 p('全样本评估（v2_fullsample_summary.csv，Qwen4 14,408 次调用全部 stop；传统模型 5 折折外预测）：AUC Qwen4 0.739/0.735/0.657，Logistic 0.767/0.792/0.701，RF 0.761/0.791/0.698，XGB 0.752/0.781/0.676，LGB 0.749/0.781/0.663；DeLong（Logistic vs Qwen4）p 均 <0.001（差值 0.028/0.057/0.044）。加权 AUC（BRR，64 次重复，Fay 0.5）Qwen4 0.749/0.764/0.639，Logistic 0.780/0.812/0.681，区间不重叠。数据在 llm_fullsample_qwen4.csv、traditional_oof_fullsample.csv、v2_fullsample_summary.csv、v2_fullsample_delong.csv。')
 p('外部验证（NHANES 2017–2018，每结局 300 人，seed 42）：传统模型用 2021–2023 训练集拟合并原样应用，Qwen4 用基础提示零样本作答（900 次调用，724 秒）。AUC：Logistic 0.801/0.740/0.712，Qwen4 0.756（0.698–0.811）/0.651（0.577–0.724）/0.646（0.527–0.763）；DeLong p（Logistic vs Qwen4）= 0.006/<0.001/0.159。观测患病率 56.0%/19.0%/8.7%。数据在 rep2017/nhanes_analytic_2017_v2.csv、test300_2017_*.csv、external_2017_*.csv、llm_external_2017_qwen4.csv。Muse 未做外部验证。')
