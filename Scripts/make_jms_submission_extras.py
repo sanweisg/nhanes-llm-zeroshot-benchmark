@@ -29,7 +29,10 @@ ln.set(qn('w:countBy'), '1')
 ln.set(qn('w:restart'), 'continuous')
 sectPr.append(ln)
 d.save(DST)"""
-print('save', s.count(old)); s = s.replace(old, new, 1)
+if 'lnNumType' not in s:
+    print('save', s.count(old)); s = s.replace(old, new, 1)
+else:
+    print('line numbering already present')
 open(p, 'w', encoding='utf-8').write(s)
 
 # ---------- 2. remove stray BMC cover letter from JMS folder ----------
@@ -100,7 +103,7 @@ rows = [
  ('3', 'Manuscript (with Abstract)', 'Manuscript_JMS.docx（含 250→243 词摘要、6 关键词、正文、声明、参考文献、6 表、7 条图注、附录 A；已加连续行号）'),
  ('4', 'Figure 1–7', 'Figures\\Figure1_auc_comparison.tiff … Figure7_subgroup_forest.tiff（300 dpi TIFF，每图一个文件；同目录另有 PDF 矢量版，系统要求 PDF 时改传 .pdf）'),
  ('5', 'Electronic Supplementary Material', 'Supplementary_Materials.docx（表 S1–S21，含 TRIPOD+AI、TRIPOD-LLM 清单）'),
- ('6', 'Suggested Reviewers（页面表单）', 'Suggested_reviewers_JMS.docx（需你填 3 位）'),
+ ('6', 'Suggested Reviewers（页面表单）', 'Suggested_reviewers_JMS.docx（已填 3 位 + 2 位备选，照抄进系统即可）'),
 ]
 for n, item, f in rows:
     para(uc, f'{n}. {item}：{f}', 10)
