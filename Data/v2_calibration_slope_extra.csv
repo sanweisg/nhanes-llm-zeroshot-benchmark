@@ -1,10 +1,10 @@
 outcome,model,cal_intercept,cal_slope,citl
-HTN,Qwen4 raw,0.051,0.214,-0.544
+HTN,Qwen4 raw,0.003,0.197,-1.047
 HTN,Muse raw,-0.138,0.06,-12.283
 HTN,Qwen3-8B raw,-0.015,0.033,-10.394
 HTN,Llama-3.1-8B raw,0.102,0.142,-1.045
 HTN,Logistic,-0.033,0.984,-0.037
-DIAB,Qwen4 raw,-1.132,0.253,-1.419
+DIAB,Qwen4 raw,-1.156,0.26,-1.608
 DIAB,Muse raw,-1.696,0.071,-13.692
 DIAB,Qwen3-8B raw,-1.96,0.066,-13.774
 DIAB,Llama-3.1-8B raw,-1.747,0.217,-3.952
