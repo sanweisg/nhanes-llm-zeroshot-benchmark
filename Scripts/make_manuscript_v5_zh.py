@@ -118,14 +118,14 @@ para(d, '结论：零样本 LLM 的排序能力略低于训练模型，原始概
 para(d, '关键词：大语言模型；零样本预测；NHANES；校准；临床预测模型；基准评测', 10.5, italic=True, indent=False)
 
 h1(d, '1 引言')
-para(d, '大语言模型（LLM）读完一段简短档案就能给出预测，不需要任务训练[1,12]。这种零样本用法已被提议用于从结构化记录做临床预测[12,15,16]，也有多项研究把 LLM 与在同一批表格数据上训练的模型相比[1,13,19]。结果并不一致：有的报告在小表上 LLM 接近甚至超过训练模型[1]，有的报告低于同数据训练的模型[13,19]；仅提示词措辞就能明显改变判阳率[14]。')
-para(d, '这些比较有三处难读。多数用临床队列或基准表，而非全国概率抽样调查，分析不加权，结局定义也各不相同。LLM 的答案常被当作 yes/no 字符串评分，排序好但答在不利阈值上的模型显得更差；token 概率能给出连续评分，也才能单独看校准[10,11]。很少有研究报告，训练模型需要多少名标注者才能追平零样本 LLM，而这正是使用者要权衡的量。')
-para(d, 'NHANES 是合适的检验场景：全国分层多阶段概率样本[9]，结局由测量和短问卷定义，8 个变量可以写成一份简短档案。NHANES 的机器学习分析很多[2–6]，该文献也强调抽样权重与设计变量对估计的影响[7,8]。通用 LLM 能否零样本预测个体调查结局、其分数是否像风险，尚未在这一场景检验。')
+para(d, '大语言模型（LLM）读完一段简短档案就能给出预测，不需要任务训练[1,2]。这种零样本用法已被提议用于从结构化记录做临床预测[2–4]，也有多项研究把 LLM 与在同一批表格数据上训练的模型相比[1,5,6]。结果并不一致：有的报告在小表上 LLM 接近甚至超过训练模型[1]，有的报告低于同数据训练的模型[5,6]；仅提示词措辞就能明显改变判阳率[7]。')
+para(d, '这些比较有三处难读。多数用临床队列或基准表，而非全国概率抽样调查，分析不加权，结局定义也各不相同。LLM 的答案常被当作 yes/no 字符串评分，排序好但答在不利阈值上的模型显得更差；token 概率能给出连续评分，也才能单独看校准[8,9]。很少有研究报告，训练模型需要多少名标注者才能追平零样本 LLM，而这正是使用者要权衡的量。')
+para(d, 'NHANES 是合适的检验场景：全国分层多阶段概率样本[10]，结局由测量和短问卷定义，8 个变量可以写成一份简短档案。NHANES 的机器学习分析很多[11–15]，该文献也强调抽样权重与设计变量对估计的影响[16,17]。通用 LLM 能否零样本预测个体调查结局、其分数是否像风险，尚未在这一场景检验。')
 para(d, '本文在 NHANES 2021–2023 上，用 8 个不含结局成分的特征，比较两个开源权重 LLM（Qwen4-35B-A3B、Muse-Glimmer-1.5-30B）与四个训练模型对高血压、糖尿病、抑郁的预测。主比较用全样本并加权；300 人测试集承担提示词、校准与阈值分析；NHANES 2017–2018 做外部验证；另用 50–2,000 名标注者训练 logistic 回归，比较零样本 LLM 能替代多少标注数据。')
 
 h1(d, '2 方法')
 h2(d, '2.1 数据与结局')
-para(d, '使用 NHANES 2021–2023 周期[9]（DEMO_L、BPXO_L、BMX_L、GHB_L、DIQ_L、DPQ_L、BPQ_L、SMQ_L），为美国非机构化人群的分层多阶段概率样本。限 20 岁及以上成人；教育仅从 20 岁起记录，273 名 18–19 岁者无教育值，排除。加权用检查权重 WTMEC2YR。')
+para(d, '使用 NHANES 2021–2023 周期[10]（DEMO_L、BPXO_L、BMX_L、GHB_L、DIQ_L、DPQ_L、BPQ_L、SMQ_L），为美国非机构化人群的分层多阶段概率样本。限 20 岁及以上成人；教育仅从 20 岁起记录，273 名 18–19 岁者无教育值，排除。加权用检查权重 WTMEC2YR。')
 para(d, '三个二分类结局事先定义。高血压：可用振荡法读数中收缩压均值 ≥130 mmHg 或舒张压均值 ≥80 mmHg，或当前服用降压药（BPQ150 = 1）。糖尿病：HbA1c ≥6.5% 或自报诊断（DIQ010 = 1）。抑郁：PHQ-9 总分 ≥10；9 个条目全部作答才计分，任一缺失按缺失处理。BPQ150（2021–2023）或 BPQ050A（2017–2018）缺失记为未服药，HbA1c 缺失记为无实验室证据，DIQ010 = 3（临界）记为无自报诊断。')
 para(d, '8 个特征为年龄、性别、种族/族裔（5 类）、教育（5 类）、家庭收入贫困比、体质指数、腰围、当前吸烟。当前吸烟定义为一生吸烟 ≥100 支（SMQ020 = 1）且现在每天或偶尔吸烟（SMQ040 = 1 或 2），其余记为非当前吸烟。HbA1c 不作为预测变量，因为它是糖尿病定义的一部分；血压、降压药、PHQ-9 条目同样排除，预测变量中不含结局成分。8 个特征或结局缺失者从该结局分析中排除（表 1）。')
 
@@ -133,7 +133,7 @@ h2(d, '2.2 数据划分与训练模型')
 para(d, '每个结局从分析样本中按结局分层随机抽 300 人为测试集（seed 42），其余为训练集。同一 8 个特征训练四个模型：logistic 回归（数值变量标准化、分类变量独热编码）、随机森林（300 棵树、最大深度 8、最小叶节点 20）、XGBoost 与 LightGBM（300 棵树、最大深度 4、学习率 0.05、行与列子采样 0.8）。不做类别重采样。另设全判阴性分类器与两条确定性糖尿病规则（HbA1c ≥6.5%；HbA1c ≥6.5% 或自报）作参照。测试集全部指标见表 S1。')
 
 h2(d, '2.3 大语言模型与评分')
-para(d, '两个 LLM 用 llama.cpp（build b13435，上下文 4096 token）在本机单张消费级显卡（NVIDIA GeForce RTX 4080 Laptop，12 GB）运行。Qwen4-35B-A3B 每次约 0.9 秒，Muse-Glimmer-1.5-30B 约 27 秒；本地运行，无 API 费用。Qwen4-35B-A3B（UD-IQ4_XS）关闭思考，温度 0，最多输出 4 个 token。Muse-Glimmer-1.5-30B（UD-Q3_K_XL）推理强度设为低，温度 0，最多 600 个 token；1 条截断回答改在 900 token 重跑。解析前先规范 Markdown 格式：Qwen4 以第一个词为 Yes 判阳；Muse 的回答带简短推理，取最后一个 Yes 或 No token。服务端在承载答案的 token 处返回 Qwen4 的 top-10 候选 token 对数概率，Muse 返回 Yes/No token 处 top-20。2,700 条测试回答中有 1,100 条被 Markdown 星号包裹，其 Yes/No 概率用完全相同的提示重跑一次读取；520 条少样本测试回答中有 68 条重跑给出相反答案，以重跑答案为准。得分按 exp(log p_Yes) / [exp(log p_Yes) + exp(log p_No)] 计算。')
+para(d, '两个 LLM 用 llama.cpp（build b13435，上下文 4096 token）在本机单张消费级显卡（NVIDIA GeForce RTX 4080 Laptop，12 GB）运行。Qwen4-35B-A3B 每次约 0.9 秒，Muse-Glimmer-1.5-30B 约 27 秒；本地运行，无 API 费用。Qwen4-35B-A3B（UD-IQ4_XS）关闭思考，温度 0，最多输出 4 个 token。Muse-Glimmer-1.5-30B（UD-Q3_K_XL）推理强度设为低，温度 0，最多 600 个 token；1 条截断回答改在 900 token 重跑。解析前先规范 Markdown 格式：Qwen4 以第一个词为 Yes 判阳；Muse 的回答带简短推理，取最后一个 Yes 或 No token。服务端在承载答案的 token 处返回 Qwen4 的 top-10 候选 token 对数概率，Muse 返回 Yes/No token 处 top-20。2,700 条测试回答中有 1,100 条被 Markdown 星号包裹，其 Yes/No 概率用完全相同的提示重跑一次读取；520 条少样本测试回答中有 68 条重跑给出相反答案；这 68 条各用完全相同的提示最多重问 16 次，没有一次回到首轮答案，最终采用第一次重跑的答案。得分按 exp(log p_Yes) / [exp(log p_Yes) + exp(log p_No)] 计算。')
 para(d, '每份档案写成 8 行文本。Qwen4 用三种提示：基础提示（问是否患病，要求回答一个词）；定义提示（加入结局判定标准）；少样本提示（从训练集抽 4 份带标签档案，2 阳 2 阴，seed 42）。Muse 用基础提示。提示原文见附录 A。')
 
 h2(d, '2.4 指标与统计分析')
@@ -148,7 +148,7 @@ para(d, '主比较用全分析样本。Qwen4-35B 对每个分析样本的全部�
 para(d, '为回答零样本 LLM 替代多少标注数据，在 2021–2023 训练集内随机抽 n = 50、100、200、300、500、1,000、2,000 名标注者训练 logistic 回归（每档 20 次，按结局分层，预处理同 2.2），在同一 300 人测试集评估；图中同时给出 Qwen4 零样本 AUC 与全样本 logistic AUC 作参照。')
 
 h2(d, '2.7 敏感性分析')
-para(d, '把 HbA1c 加回糖尿病预测变量，在 292 名有 HbA1c 的测试对象上重做，所有模型重拟合或重新提问。全糖尿病样本中，HbA1c 缺失且无自报诊断者（181 人）的结局依赖缺失的实验室值，另做一次排除这 181 人的分析。少样本稳定性另用两组随机示例（seed 101、202）。两个 8B 模型（Qwen3-8B、Llama-3.1-8B-Instruct；Q4_K_M）在 300 人测试集上用基础提示。20 次随机 300 人测试划分（seed 0–19）检验训练模型对划分的依赖。决策曲线与亚组分析放在补充材料。')
+para(d, '把 HbA1c 加回糖尿病预测变量，在 292 名有 HbA1c 的测试对象上重做，所有模型重拟合或重新提问。全糖尿病样本中，HbA1c 缺失且无自报诊断者（181 人）的结局依赖缺失的实验室值，另做一次排除这 181 人的分析：四个训练模型在剩余训练集上重拟合，Qwen4 与 Muse 的答案沿用，全样本（n = 4,824，五折折外预测）与剩余 292 名测试对象各算一遍。少样本稳定性另用两组随机示例（seed 101、202）。两个 8B 模型（Qwen3-8B、Llama-3.1-8B-Instruct；Q4_K_M）在 300 人测试集上用基础提示。20 次随机 300 人测试划分（seed 0–19）检验训练模型对划分的依赖。决策曲线与亚组分析放在补充材料。')
 
 h1(d, '3 结果')
 h2(d, '3.1 样本特征')
@@ -174,14 +174,14 @@ h2(d, '3.6 零样本 Qwen4 替代多少名标注者')
 para(d, '图 4 为 300 人测试集上的学习曲线。logistic 回归用 300 名标注者时 AUC 为 0.758、0.772、0.693，500 名时为 0.764、0.787、0.711，全训练集为 0.772、0.799、0.749；零样本 Qwen4 为 0.748、0.771、0.664。约 300 名标注者时 logistic 回归已与零样本 LLM 持平或更高：高血压 0.758 对 0.748，糖尿病 0.772 对 0.771，抑郁高 0.03（0.693 对 0.664）。100 名标注者时 logistic 回归在高血压（0.722）与抑郁（0.643）低于 Qwen4，糖尿病接近（0.749）。')
 
 h2(d, '3.7 敏感性与亚组分析')
-para(d, '把 HbA1c 加回糖尿病预测变量（292 名有 HbA1c 的测试对象），AUC 由 Qwen4 0.772 升到 0.941，Muse 由 0.746 升到 0.813，logistic 回归由 0.799 升到 0.952，模型排序不变；这也可作为结局泄漏的阳性对照（表 S8）。两个 8B 模型 AUC 低于大模型（Qwen3-8B 0.618、0.704、0.616；Llama-3.1-8B-Instruct 0.654、0.723、0.622；表 S10）。三组随机少样本示例下平均 AUC 为 0.738（SD 0.015）、0.764（0.026）、0.702（0.039），三组答案完全一致的比例为 87.3%、88.3%、75.3%（表 S9）。20 次随机 300 人划分下 logistic 回归平均 AUC 为 0.776（SD 0.031）、0.796（0.027）、0.716（0.034），主分析所用划分落在该范围内（表 S17）。排除这 181 人后剩 4,824 人（812 例阳性），Qwen4 AUC 为 0.738，logistic 回归为 0.793（加权 0.766 与 0.813；加权配对差 −0.047，95% CI −0.063 至 −0.031），与主分析基本一致（表 S27）。')
+para(d, '把 HbA1c 加回糖尿病预测变量（292 名有 HbA1c 的测试对象），AUC 由 Qwen4 0.772 升到 0.941，Muse 由 0.746 升到 0.813，logistic 回归由 0.799 升到 0.952，模型排序不变；这也可作为结局泄漏的阳性对照（表 S8）。两个 8B 模型 AUC 低于大模型（Qwen3-8B 0.618、0.704、0.616；Llama-3.1-8B-Instruct 0.654、0.723、0.622；表 S10）。三组随机少样本示例下平均 AUC 为 0.738（SD 0.015）、0.764（0.026）、0.702（0.039），三组答案完全一致的比例为 87.3%、88.3%、75.3%（表 S9）。20 次随机 300 人划分下 logistic 回归平均 AUC 为 0.776（SD 0.031）、0.796（0.027）、0.716（0.034），主分析所用划分落在该范围内（表 S17）。排除这 181 人后剩 4,824 人（812 例阳性），四个训练模型同时去掉这 181 人重拟合。Qwen4 AUC 为 0.738，logistic 回归为 0.793（加权 0.766 与 0.812；加权配对差 −0.046，95% CI −0.062 至 −0.031）；剩余 292 名测试对象上 logistic 回归 0.800、Qwen4 0.772（DeLong p = 0.285）。模型排序不变（表 S27、S28）。')
 para(d, '亚组分析为描述性，放在补充材料。性别间平衡准确率差异较小（0.544–0.728）。高血压上，Qwen4 在高中以下（0.609，95% CI 0.460–0.755）与高中（0.545，0.432–0.661）低于大专及以上（0.695，0.631–0.760）；Muse 排序相同（0.651、0.614、0.663）。偏差最大的是年龄亚组（图 S2、表 S13）：61–80 岁组中 Qwen4 判 88.3%、Muse 判 98.5% 为高血压，实测 73.7%；Muse 判 55.7% 为糖尿病，实测 23.0%；抑郁判阳率为 22.1% 与 27.0%，实测 10.7%。')
 
 h1(d, '4 讨论')
 para(d, '在三个 NHANES 结局上，两个开源权重 LLM 的零样本预测都没有追平在同一 8 个变量上训练的模型。差距不大但一致：全样本上 Qwen4 比 logistic 回归低 0.03–0.06 AUC，加权 AUC 排序相同。300 人测试集上同一比较只有抑郁显著，说明单个 300 人测试集很难分开全样本差 0.03 的两个模型。2017–2018 外部验证在高血压与糖尿病上重复了该排序，Muse-30B 三个结局都低于 logistic 回归。')
-para(d, '这与近期最大规模的同类比较一致：多中心电子病历研究中，本地训练的模型在临床预测任务上优于 LLM[19]。相反的说法（零样本 LLM 可超过充分训练的基线）来自训练集小、特征维度高的场景[1]；本文训练集有 4,000–4,700 人、8 个特征，正是训练模型应占优的区间。两种结论并不矛盾：比较方向取决于有多少标注者，学习曲线把这一点说清楚了。')
-para(d, 'LLM 得分不经重新校准不能当概率用。校准斜率 0.15–0.26 意味着预测概率 0.8 在 logit 尺度上大致只对应 0.6；平均预测概率为 0.615、0.255、0.217，实测为 0.550、0.163、0.127。在独立 300 人校准集上做 Platt 校准后，水平与斜率被修正（斜率 1.00–1.21），Brier 分数降 0.05–0.09，AUC 不变。决策曲线显示收益：原始 Qwen4 在糖尿病与抑郁多数阈值跌破不治疗线，校准后高血压与糖尿病落在与 logistic 回归相同的决策区间，抑郁仍无获益。几百名标注者的校准集是把 LLM 得分当风险用的前提，不是可选项[10]。')
-para(d, '提示词措辞是第二个不稳定来源。定义提示把高血压判阳率从 64.0% 抬到 86.0%，抑郁从 20.3% 抬到 50.3%，AUC 只变 0.001 与 0.036。少样本示例使判阳率最多变动 32 个百分点，AUC 变动 0.015–0.039；抑郁在三组示例下有四分之一的受访者答案不同。只报一种提示、只报 AUC 的研究，结论可能与换一种提示的研究相反。报告提示原文与判阳率，应成为该领域的最低要求[14]。')
+para(d, '这与近期最大规模的同类比较一致：多中心电子病历研究中，本地训练的模型在临床预测任务上优于 LLM[6]。本刊 2026 年有一项研究给出相反结果：用围术期结构化记录做 ASA 分级时，大语言模型的准确率高于 LightGBM[18]。该任务用的是麻醉评估时记录的 ASA 分级和临床样本，不是概率抽样调查，与本文比较的不是同一个问题。相反的说法（零样本 LLM 可超过充分训练的基线）来自训练集小、特征维度高的场景[1]；本文训练集有 4,000–4,700 人、8 个特征，正是训练模型应占优的区间。两种结论并不矛盾：比较方向取决于有多少标注者，学习曲线把这一点说清楚了。')
+para(d, 'LLM 得分不经重新校准不能当概率用。校准斜率 0.15–0.26 意味着预测概率 0.8 在 logit 尺度上大致只对应 0.6；平均预测概率为 0.615、0.255、0.217，实测为 0.550、0.163、0.127。在独立 300 人校准集上做 Platt 校准后，水平与斜率被修正（斜率 1.00–1.21），Brier 分数降 0.05–0.09，AUC 不变。决策曲线显示收益：原始 Qwen4 在糖尿病与抑郁多数阈值跌破不治疗线，校准后高血压与糖尿病落在与 logistic 回归相同的决策区间，抑郁仍无获益。几百名标注者的校准集是把 LLM 得分当风险用的前提，不是可选项[8]。')
+para(d, '提示词措辞是第二个不稳定来源。定义提示把高血压判阳率从 64.0% 抬到 86.0%，抑郁从 20.3% 抬到 50.3%，AUC 只变 0.001 与 0.036。少样本示例使判阳率最多变动 32 个百分点，AUC 变动 0.015–0.039；抑郁在三组示例下有四分之一的受访者答案不同。只报一种提示、只报 AUC 的研究，结论可能与换一种提示的研究相反。报告提示原文与判阳率，应成为该领域的最低要求[7]。')
 para(d, '年龄亚组结果指向同一机制。61–80 岁组几乎都被判为高血压（Qwen4 88.3%、Muse 98.5%，实测 73.7%），Muse 判 55.7% 为糖尿病（实测 23.0%）。该年龄组测试集有 122–137 人，估计不精确，但方向与整体判阳率偏高一致，对把 LLM 得分当老年人风险使用的场景有直接影响。')
 para(d, '学习曲线给出“替代多少标注数据”的实用答案。约 300 名标注者时，同一 8 个特征的 logistic 回归在高血压、糖尿病上与零样本 Qwen4 持平，抑郁高 0.03；100 名标注者时 LLM 在高血压、抑郁上仍有竞争力。手上有几百个带结局样本、特征又不多的人，没有理由优先选 LLM；标注不足 100 的人可以选，但要把得分重新校准。该比较限于 8 个粗特征与 3 个结局，档案更丰富时交叉点可能向任一方向移动。')
 para(d, '局限。提示词、校准与阈值分析各结局只用一个 300 人测试集，估计不精确；全样本比较避免了判别力上的这一问题，全样本五折交叉拟合校准也重现了低斜率（0.19、0.20、0.14），但用于外部样本的校准参数仍来自每结局 300 人。只考察两个大型开源权重 LLM、两个 8B 模型、三种量化与零样本提示；微调、检索相似档案、更大的闭源模型可能不同。8 个特征是为写成短文本并避开结局成分而选，未测试实验室指标与用药清单等更丰富档案。HbA1c 分析限于 292 名测试对象，未在 2017–2018 重复；8B 模型只用基础提示；全样本评估只做了 Qwen4，未做 Muse。两个 LLM 的训练数据截止时间未公布，不能排除预训练见过 NHANES 2021–2023；若有，只会对 LLM 有利，不改变比较方向。DeLong 检验与 bootstrap 把测试集当作简单随机样本，测试集加权 AUC 用 WTMEC2YR 但未做设计基础方差；全样本分析补了平衡重复复制区间。NHANES 为横断面调查，本文不做因果推断。')
@@ -208,6 +208,15 @@ for t in [
 h1(d, '参考文献')
 refs = [
  'Grushina D, Kuvshinova K, Kostromina A, et al. Do you even need more data? Rethinking LLM deployment for label-scarce tabular classification with TabLens. arXiv:2605.24417 (2026).',
+ 'Jiang LY, Liu XC, Nejatian NP, et al. Health system-scale language models are all-purpose prediction engines. Nature, 2023, 619: 357–362.',
+ 'Hager P, Jungmann F, Holland R, et al. Evaluation and mitigation of the limitations of large language models in clinical decision-making. Nat Med, 2024, 30: 2613–2622.',
+ 'Wornow M, Xu Y, Thapa R, et al. The shaky foundations of large language models and foundation models for electronic health records. npj Digit Med, 2023, 6: 135.',
+ 'Ghaffarzadeh-Esfahani M, et al. Large language models versus classical machine learning performance in COVID-19 mortality prediction using high-dimensional tabular data. Sci Rep, 2025, 15: 42712.',
+ 'Brown KE, Yan C, Li Z, et al. Large language models are less effective at clinical prediction tasks than locally trained machine learning models. J Am Med Inform Assoc, 2025, 32(5): 811–822.',
+ 'Kuo JR, Chen GY, Yap XHV, et al. Prompt-sensitive decision behavior of large language models in intensive care unit mortality prediction. J Med Internet Res, 2026, 28: e29701.',
+ 'Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement. BMJ, 2024, 385: e078378.',
+ 'Gallifant J, Afshar M, Ameen S, et al. The TRIPOD-LLM reporting guideline. Nat Med, 2025, 31: 60–69.',
+ 'National Center for Health Statistics. National Health and Nutrition Examination Survey, 2021–2023. https://wwwn.cdc.gov/nchs/nhanes/',
  'Lundberg SM, Lee SI. A unified approach to interpreting model predictions. Adv Neural Inf Process Syst, 2017, 30: 4765–4774.',
  'Lundberg SM, Erion G, Chen H, et al. From local explanations to global understanding with explainable AI for trees. Nat Mach Intell, 2020, 2: 56–67.',
  'Kim S, Park S, Ryu Y. Survey-weighted explainable gradient boosting for regional disparities in PHQ-9-defined depression in Korea: 2024 Korea Community Health Survey. Asian Nurs Res, 2026. doi:10.1016/j.anr.2026.10.004',
@@ -215,17 +224,7 @@ refs = [
  'Li S, He J, Li F, et al. Who is more likely to receive up-to-date lung cancer screening? Frontiers in Public Health, 2026, 14: 1803742.',
  'MacNell N, Feinstein L, Wilkerson J, et al. Implementing machine learning methods with complex survey data. PLOS ONE, 2023, 18(1): e0280387.',
  'Dagdoug M, Haziza D. Machine learning methods for finite-population parameter estimation in survey sampling. Annu Rev Stat Appl, 2026.',
- 'National Center for Health Statistics. National Health and Nutrition Examination Survey, 2021–2023. https://wwwn.cdc.gov/nchs/nhanes/',
- 'Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement. BMJ, 2024, 385: e078378.',
- 'Gallifant J, Afshar M, Ameen S, et al. The TRIPOD-LLM reporting guideline. Nat Med, 2025, 31: 60–69.',
- 'Jiang LY, Liu XC, Nejatian NP, et al. Health system-scale language models are all-purpose prediction engines. Nature, 2023, 619: 357–362.',
- 'Ghaffarzadeh-Esfahani M, et al. Large language models versus classical machine learning performance in COVID-19 mortality prediction using high-dimensional tabular data. Sci Rep, 2025, 15: 42712.',
- 'Kuo JR, Chen GY, Yap XHV, et al. Prompt-sensitive decision behavior of large language models in intensive care unit mortality prediction. J Med Internet Res, 2026, 28: e29701.',
- 'Hager P, Jungmann F, Holland R, et al. Evaluation and mitigation of the limitations of large language models in clinical decision-making. Nat Med, 2024, 30: 2613–2622.',
- 'Wornow M, Xu Y, Thapa R, et al. The shaky foundations of large language models and foundation models for electronic health records. npj Digit Med, 2023, 6: 135.',
- 'Hegselmann S, Buendia A, Lang H, et al. TabLLM: few-shot classification of tabular data with large language models. arXiv:2210.10723 (2023).',
- 'Kearney S, Yang S, Wen Z, et al. Enabling few-shot Alzheimer’s disease diagnosis on biomarker data with tabular LLMs. ACM BCB 2025: 1–10.',
- 'Brown KE, Yan C, Li Z, et al. Large language models are less effective at clinical prediction tasks than locally trained machine learning models. J Am Med Inform Assoc, 2025, 32(5): 811–822.',
+ 'Ko SY, Huang TY, Huang MS, et al. Comparative analysis of large language models and machine learning for ASA classification using structured electronic health record data. J Med Syst, 2026, 50: 66.',
 ]
 for i, r in enumerate(refs, 1):
     para(d, f'[{i}] {r}', 9.5, indent=False)

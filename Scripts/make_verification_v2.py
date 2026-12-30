@@ -126,5 +126,10 @@ p('5) 少样本 68 条重跑：llm_v2_qwen4.csv 中 raw 列原先保存首轮答
 p('6) 数据与代码可用性：代码与派生数据在 https://github.com/sanweisg/nhanes-llm-zeroshot-benchmark（公开仓库），正文 Data availability 已写明，与“可向通讯作者索取”不再矛盾；仓库 README 的数字已同步为最新值。')
 p('7) AI 使用声明：由“仅 DeepSeek”改为“DeepSeek 用于分析、代码与起草；另用其他大语言模型检查稿件与代码的错误”。')
 
+h('11. v7 修正（2026-12-30，第二轮审稿意见）')
+p('1) 引用与编号：删去未被正文引用的 TabLLM 与 Kearney 两条；补回 Ko 2026 并在讨论中如实写明其结论相反（GPT-4o 的 ASA 分级准确率高于 LightGBM），同时说明其标签与样本与本文不同，不再当作支持“训练模型更好”的证据。参考文献按正文首次出现顺序重排，共 18 条。英文讨论里“校准样本是前提”一句的引用由 [9]（NHANES）改为 [8]（TRIPOD+AI），与中文稿一致。')
+p('2) 少样本 68 条：重跑记录显示这 68 条各用相同提示重问 16 次，无一回到首轮答案，最终采用第一次重跑的答案；方法节与 README 已写明“最多 16 次”。')
+p('3) 糖尿病 181 人敏感性改为重拟合：原分析只在已有预测上删掉 181 人，训练模型仍含这 181 人。现把 logistic、随机森林、XGBoost、LightGBM 在剩余训练集（4,532 人）上重拟合，Qwen4 与 Muse 答案沿用。全样本 n=4,824：Qwen4 AUC 0.738，logistic 0.793（加权 0.766 与 0.812，BRR 配对差 −0.046，95% CI −0.062 至 −0.031），DeLong p<0.001；测试集 n=292：logistic 0.800、Qwen4 0.772（p=0.285）、Muse 0.746。结果见 v3_diabetes_missing_fullsample_refit_*.csv、v3_diabetes_missing_test_refit_*.csv 与表 S27、S28。')
+
 doc.save(out)
 print("saved", out)
