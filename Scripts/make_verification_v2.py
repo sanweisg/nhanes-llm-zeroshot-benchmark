@@ -131,7 +131,8 @@ p('1) 引用与编号：删去未被正文引用的 TabLLM 与 Kearney 两条；
 p('2) 少样本 68 条：重跑记录显示这 68 条各用相同提示重问 16 次，无一回到首轮答案，最终采用第一次重跑的答案；方法节与 README 已写明“最多 16 次”。')
 p('3) 糖尿病 181 人敏感性改为重拟合：原分析只在已有预测上删掉 181 人，训练模型仍含这 181 人。现把 logistic、随机森林、XGBoost、LightGBM 在剩余训练集（4,532 人）上重拟合，Qwen4 与 Muse 答案沿用。全样本 n=4,824：Qwen4 AUC 0.738，logistic 0.793（加权 0.766 与 0.812，BRR 配对差 −0.046，95% CI −0.062 至 −0.031），DeLong p<0.001；测试集 n=292：logistic 0.800、Qwen4 0.772（p=0.285）、Muse 0.746。结果见 v3_diabetes_missing_fullsample_refit_*.csv、v3_diabetes_missing_test_refit_*.csv 与表 S27、S28。')
 p('4) Ko 2026 已用 PubMed（PMID 42053683）摘要核对：21,049 条手术记录（MOVER 数据库 2017–2022），10 折交叉验证，GPT-4o 少样本加模型生成特征准确率 66%，最佳传统方法 LightGBM 54%；结论确实是 LLM 更高，且不是零样本单词回答。正文按此如实引用，并写明标签（ASA 分级）、数据（手术数据库）与提示方式均与本文不同。')
-p('5) 英文正文压缩到约 4,172 词（含小标题），摘要 266 词；删去若干可省的从句，未删任何数字与限定词。')
+p('5) 英文正文压缩到 3,996 词（从 1 Introduction 到 5 Conclusions，含小标题，不含摘要、表、图注、参考文献），摘要 273 词（JMS 版 266 词）；删去若干可省的从句，未删任何数字与限定词。中文稿同步删去“三种量化”，并与英文同步删减。')
+p('7) 补充材料生成脚本 add_supp_v5.py（生成 S25–S28）已放入仓库 Scripts/ 与审阅包 04_脚本；仓库 Scripts/README.txt 已补上 add_supp_v3/v4/v5 的运行顺序。S28 只依赖 v3_diabetes_missing_test_refit_summary.csv 与 v3_diabetes_missing_test_refit_delong.csv。')
 p('6) 期刊投稿指南页仍无法访问（link.springer.com 连接中断、PubMed 返回人机验证），摘要上限、图表数量与参考文献样式仍需投稿前在系统内核对。')
 
 doc.save(out)
