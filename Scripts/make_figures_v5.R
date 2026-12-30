@@ -46,7 +46,7 @@ theme_premium <- function(base = 9) {
 
 save_all <- function(p, name, w, h) {
   ggsave(file.path(outdir, paste0(name, ".pdf")), p, device = cairo_pdf, width = w, height = h, units = "mm")
-  ggsave(file.path(outdir, paste0(name, ".tiff")), p, device = "tiff", width = w, height = h, units = "mm", dpi = 300, compression = "lzw", type = "cairo")
+  ggsave(file.path(outdir, paste0(name, ".tiff")), p, device = "tiff", width = w, height = h, units = "mm", dpi = 600, compression = "lzw", type = "cairo")
   ggsave(file.path(outdir, paste0(name, "_preview.png")), p, device = "png", width = w, height = h, units = "mm", dpi = 220, type = "cairo")
 }
 
