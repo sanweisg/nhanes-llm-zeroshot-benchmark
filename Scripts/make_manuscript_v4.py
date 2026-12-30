@@ -259,7 +259,7 @@ para(d, 'Funding. This research received no specific grant from any funding agen
 para(d, 'Acknowledgements. Not applicable.', indent=False)
 para(d, 'Conflict of interest. The author declares no competing interests.', indent=False)
 para(d, 'Author contributions. Jinlu Yan is the sole author and corresponding author. He specified the research question, supervised the analysis, reviewed all results, and wrote the manuscript.', indent=False)
-para(d, 'AI disclosure. AI tools (DeepSeek) were used to help design the analysis, write analysis and figure code, and draft and edit the manuscript; other large language models were used to check the manuscript and code for errors. All outputs, numbers and references were checked by the author, who takes full responsibility for the content of the publication.', indent=False)
+para(d, 'AI disclosure. AI tools were used for analytic and generative tasks. DeepSeek, accessed through the DeepSeek Harness desktop client between December 2025 and December 2026, was used to help design the analysis, write analysis and figure code, and draft and edit the manuscript; representative prompts asked for code to fit and evaluate the models, for rewriting of Methods and Discussion paragraphs, and for checking numbers against the result files. Other large language models were used to check the manuscript and code for errors. The author verified all outputs, numbers, citations and references against the source files and takes full responsibility for the content of the publication.', indent=False)
 
 # ---------------- References ----------------
 h1(d, 'References')
