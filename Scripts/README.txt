@@ -24,9 +24,12 @@ Added analyses (v3):
 21. make_fig5_data.py        -> fig5_calibration_v2.csv
 22. make_figures_v3.R        -> figures_v3/*.pdf, *.tiff (7 figures; R 4.6.1, ggplot2 4.0.3)
 23. make_checklists.py       -> tripod_ai_checklist_filled.csv, tripod_llm_checklist_filled.csv
-24. make_manuscript_v2.py    -> English manuscript + Tables/*.csv
-25. make_manuscript_v2_zh.py -> Chinese manuscript
-26. make_supp_v2.py          -> Supplementary_Materials.docx (S1-S15), Cover_Letter.docx
+24. make_manuscript_v4.py    -> English manuscript + Tables/*.csv (current builder; 3 tables, 4 figures)
+25. make_manuscript_v5_zh.py -> Chinese manuscript
+26. make_supp_v2.py          -> Supplementary_Materials.docx (S1-S21), Cover_Letter.docx
+27. add_supp_v3.py           -> appends Tables S22-S24 and Figures S1-S4
+28. add_supp_v5.py           -> appends Tables S25-S28 (full-sample calibration, calibration transfer, diabetes sensitivity with refitted models). Run 26 -> 27 -> 28 in this order. add_supp_v4.py is superseded (S25-S27 only) and must not be run after add_supp_v5.py.
+29. make_manuscript_bmc.py / make_manuscript_jms.py -> journal-specific versions from the English manuscript
 
 Model servers:
 llama-server.exe -m Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf -c 4096 -t 8 --port 8080 --host 127.0.0.1
