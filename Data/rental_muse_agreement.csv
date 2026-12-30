@@ -1,0 +1,4 @@
+outcome,n,agreement,flipped,auc_local_4080,auc_rental_5090,auc_local_binary,auc_rental_binary,brier_local,brier_rental,posrate_local,posrate_rental
+HTN,300,0.9667,10,0.6682,0.6867,0.6606,0.6532,0.32,0.3267,0.71,0.7167
+DIAB,300,0.9033,29,0.7474,0.6761,0.7202,0.6978,0.3033,0.3133,0.3867,0.3833
+DEPR,300,0.94,18,0.6759,0.6808,0.6673,0.675,0.2667,0.2533,0.2867,0.2733
