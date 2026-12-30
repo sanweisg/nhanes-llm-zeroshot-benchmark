@@ -114,13 +114,13 @@ h1(d, '摘要')
 para(d, '背景：大语言模型可以把一行调查数据写成文本，不做任务训练就给出预测。这类预测与在同一批变量上训练的模型相比如何，其概率能否当作风险读，尚不清楚。', 10.5)
 para(d, '方法：分析 NHANES 2021–2023 成年人，结局为高血压、糖尿病、抑郁，用 8 个不含结局成分的特征。训练 logistic 回归、随机森林、XGBoost、LightGBM；Qwen4-35B-A3B 回答三种零样本提示，Muse-Glimmer-1.5-30B 回答一种，用 Yes/No token 概率评分。主比较用全样本（4,963、5,005、4,440 人）的加权 AUC 与 DeLong 检验；300 人测试集用于提示词、校准与阈值分析；NHANES 2017–2018 做外部验证；学习曲线比较零样本 LLM 与用 50–2,000 名标注者训练的 logistic 回归。', 10.5)
 para(d, '结果：全样本上 Qwen4 的 AUC 为 0.737、0.737、0.657，logistic 回归为 0.767、0.792、0.701（差值 0.030、0.055、0.044，p 均 <0.001），加权 AUC 排序相同。测试集上 Qwen4 为 0.748、0.771、0.664（与 logistic 回归的差 p = 0.160、0.299、0.006），2017–2018 为 0.750、0.653、0.646，logistic 回归为 0.801、0.740、0.712。Qwen4 判阳率为 64.0%、25.0%、20.3%，实测为 55.0%、16.3%、12.7%；Platt 校准把 Brier 分数从 0.261、0.175、0.198 降到 0.207、0.118、0.107，AUC 不变。用 300 名标注者训练的 logistic 回归与零样本 Qwen4 持平。', 10.5)
-para(d, '结论：零样本 LLM 的排序能力略低于训练模型，原始概率偏高。校准修好了概率水平，没修好排序；个体预测仍应以训练模型为默认。', 10.5)
+para(d, '结论：零样本 LLM 在 300 人测试集与外部周期上的排序能力略低于训练模型，全样本比较只有 Qwen4，它也低于训练模型；原始概率偏高。校准修好了概率水平，没修好排序；个体预测仍应以训练模型为默认。', 10.5)
 para(d, '关键词：大语言模型；零样本预测；NHANES；校准；临床预测模型；基准评测', 10.5, italic=True, indent=False)
 
 h1(d, '1 引言')
 para(d, '大语言模型（LLM）读完一段简短档案就能给出预测，不需要任务训练[1,2]。这种零样本用法已被提议用于从结构化记录做临床预测[2–4]，也有多项研究把 LLM 与在同一批表格数据上训练的模型相比[1,5,6]。结果并不一致：有的报告在小表上 LLM 接近甚至超过训练模型[1]，有的报告低于同数据训练的模型[5,6]；仅提示词措辞就能明显改变判阳率[7]。')
-para(d, '这些比较有三处难读。多数用临床队列或基准表，而非全国概率抽样调查，分析不加权，结局定义也各不相同。LLM 的答案常被当作 yes/no 字符串评分，排序好但答在不利阈值上的模型显得更差；token 概率能给出连续评分，也才能单独看校准[8,9]。很少有研究报告，训练模型需要多少名标注者才能追平零样本 LLM。')
-para(d, 'NHANES 是合适的检验场景：全国分层多阶段概率样本[10]，结局由测量和短问卷定义，8 个变量可以写成一份简短档案。NHANES 的机器学习分析很多[11–15]，该文献也强调抽样权重与设计变量对估计的影响[16,17]。通用 LLM 能否零样本预测个体调查结局、其分数是否像风险，尚未在这一场景检验。')
+para(d, '这些比较有三处难读。多数用临床队列或基准表，而非全国概率抽样调查，分析不加权，结局定义也各不相同。LLM 的答案常被当作 yes/no 字符串评分，排序好但答在不利阈值上的模型显得更差；token 概率能给出连续评分，也才能单独看校准。很少有研究报告，训练模型需要多少名标注者才能追平零样本 LLM。')
+para(d, 'NHANES 是合适的检验场景：全国分层多阶段概率样本[10]，结局由测量和短问卷定义，8 个变量可以写成一份简短档案。NHANES 的机器学习分析很多[11–15]，该文献也强调抽样权重与设计变量对估计的影响[16,17]。本文因此检验：通用 LLM 能否零样本预测个体调查结局，其分数是否像风险。')
 para(d, '本文在 NHANES 2021–2023 上，用 8 个不含结局成分的特征，比较两个开源权重 LLM（Qwen4-35B-A3B、Muse-Glimmer-1.5-30B）与四个训练模型对高血压、糖尿病、抑郁的预测。主比较用全样本并加权；300 人测试集承担提示词、校准与阈值分析；NHANES 2017–2018 做外部验证；另用 50–2,000 名标注者训练 logistic 回归作比较。')
 
 h1(d, '2 方法')
@@ -137,7 +137,7 @@ para(d, '两个 LLM 用 llama.cpp（build b13435，上下文 4096 token）在本
 para(d, '每份档案写成 8 行文本。Qwen4 用三种提示：基础提示（问是否患病，要求回答一个词）；定义提示（加入结局判定标准）；少样本提示（从训练集抽 4 份带标签档案，2 阳 2 阴，seed 42）。Muse 用基础提示。提示原文见补充材料。')
 
 h2(d, '2.4 指标与统计分析')
-para(d, '报告 AUC、加权 AUC（WTMEC2YR）、Brier 分数与判阳率（LLM 用自己的 Yes/No 答案，训练模型用预测概率 ≥0.5）。AUC 与 Brier 用连续分数；准确率、平衡准确率、灵敏度、特异度、MCC 用二分类答案。测试集 AUC 的 95% CI 用 2,000 次 bootstrap；logistic 回归与各 LLM、两个 LLM 之间的 AUC 差用同一批重抽样与 DeLong 检验。')
+para(d, '报告 AUC、加权 AUC（WTMEC2YR）、Brier 分数与判阳率（LLM 用自己的 Yes/No 答案，训练模型用预测概率 ≥0.5）。AUC 与 Brier 用连续分数；准确率、平衡准确率、灵敏度、特异度、MCC 用二分类答案。测试集 AUC 的 95% CI 用 2,000 次 bootstrap；logistic 回归与各 LLM、两个 LLM 之间的 AUC 差用同一批重抽样与 DeLong 检验。P 值为描述性，未做多重比较校正；三个结局为事先设定。')
 para(d, 'Qwen4 基础提示得分的校准用 Platt 校准，参数在训练集内另抽的 300 人校准集（seed 43，按结局分层）上拟合，原样用于测试集。该样本与测试集不重叠，只用于估计 Platt 参数；单调变换，AUC 不变。校准截距、斜率与 calibration-in-the-large 用结局对预测概率 logit 回归估计。Youden 阈值在训练集（训练模型）或校准集（Qwen4）上选。分析用 Python 3.12（pandas 2.3、scikit-learn 1.9、XGBoost 3.4、LightGBM 4.7）与 R 4.6.1（ggplot2 4.0.3）。')
 
 h2(d, '2.5 外部验证')
@@ -213,13 +213,13 @@ refs = [
  'Wornow M, Xu Y, Thapa R, et al. The shaky foundations of large language models and foundation models for electronic health records. npj Digit Med, 2023, 6: 135.',
  'Ghaffarzadeh-Esfahani M, et al. Large language models versus classical machine learning performance in COVID-19 mortality prediction using high-dimensional tabular data. Sci Rep, 2025, 15: 42712.',
  'Brown KE, Yan C, Li Z, et al. Large language models are less effective at clinical prediction tasks than locally trained machine learning models. J Am Med Inform Assoc, 2025, 32(5): 811–822.',
- 'Kuo JR, Chen GY, Yap XHV, et al. Prompt-sensitive decision behavior of large language models in intensive care unit mortality prediction. J Med Internet Res, 2026, 28: e29701.',
+ 'Kuo JR, Chen GY, Yap XHV, et al. Prompt-sensitive decision behavior of large language models in intensive care unit mortality prediction for spontaneous intracerebral hemorrhage: comparative benchmarking study. J Med Internet Res, 2026, 28: e29701.',
  'Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement. BMJ, 2024, 385: e078378.',
  'Gallifant J, Afshar M, Ameen S, et al. The TRIPOD-LLM reporting guideline. Nat Med, 2025, 31: 60–69.',
  'National Center for Health Statistics. National Health and Nutrition Examination Survey, 2021–2023. https://wwwn.cdc.gov/nchs/nhanes/',
  'Lundberg SM, Lee SI. A unified approach to interpreting model predictions. Adv Neural Inf Process Syst, 2017, 30: 4765–4774.',
  'Lundberg SM, Erion G, Chen H, et al. From local explanations to global understanding with explainable AI for trees. Nat Mach Intell, 2020, 2: 56–67.',
- 'Kim S, Park S, Ryu Y. Survey-weighted explainable gradient boosting for regional disparities in PHQ-9-defined depression in Korea: 2024 Korea Community Health Survey. Asian Nurs Res, 2026. doi:10.1016/j.anr.2026.10.004',
+ 'Kim S, Park S, Ryu Y. Survey-weighted explainable gradient boosting for regional disparities in PHQ-9-defined depression in Korea: 2024 Korea Community Health Survey. Asian Nurs Res, 2026, 20(5): 493–503. doi:10.1016/j.anr.2026.10.004',
  'He Y, Ge H. Service-access factors add predictive information for lifetime HIV testing among United States adults: a survey-weighted explainable machine-learning study. Front Public Health, 2026, 14: 1954519.',
  'Li S, He J, Li F, et al. Who is more likely to receive up-to-date lung cancer screening? Frontiers in Public Health, 2026, 14: 1803742.',
  'MacNell N, Feinstein L, Wilkerson J, et al. Implementing machine learning methods with complex survey data. PLOS ONE, 2023, 18(1): e0280387.',
@@ -267,7 +267,7 @@ for o in O3:
         sl = slope[(slope.outcome == o) & (slope.model == {'Qwen4-35B（基础）': 'Qwen4 raw', 'logistic 回归': 'Logistic'}.get(label, 'x'))]
         rows.append([CN[o], label, auc, dd, pp, f"{r.brier:.3f}", (f"{sl.iloc[0].cal_slope:.3f}" if len(sl) else '—')])
 T2 = pd.DataFrame(rows, columns=['结局', '模型', 'AUC（95% CI）', '与 logistic 的 AUC 差（95% CI）', 'DeLong p', 'Brier', '校准斜率'])
-table(d, T2, '表 2. 300 人测试集上的判别与校准。', '注：AUC 与 Brier 用连续分数；AUC 差为 logistic 减该模型（正值表示 LLM 更低）；DeLong p 与 logistic 比较；校准斜率 1 为理想。Platt 后 Brier 0.207、0.118、0.107，斜率 1.035、1.214、1.003，AUC 不变（表 S2）。', fs_=7.2)
+table(d, T2, '表 2. 300 人测试集上的判别与校准。', '注：AUC 与 Brier 用连续分数；AUC 差为 logistic 减该模型（正值表示 LLM 更低）；DeLong p 与 logistic 比较；校准斜率 1 为理想。Platt 后 Brier 0.207、0.118、0.107，斜率 1.035、1.214、1.003，AUC 不变（表 S2）。Muse-30B 的校准斜率为 0.060、0.071、0.057（表 S18），其 token 概率几乎为二值。', fs_=7.2)
 
 rows = []
 for o in O3:
