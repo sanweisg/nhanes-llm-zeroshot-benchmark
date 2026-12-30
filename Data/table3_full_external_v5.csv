@@ -1,16 +1,16 @@
 outcome,setting,model,auc_ci,weighted_auc_ci,weighted_diff,p,brier
 Hypertension,Full sample,Logistic regression,0.767 (0.755-0.780),0.780 (0.765-0.795),,,0.193
-Hypertension,Full sample,Qwen4-35B,0.737 (0.723-0.750),0.747 (0.729-0.764),-0.034 (-0.044 to -0.023),<0.001,0.263
+Hypertension,Full sample,Qwen4-35B,0.737 (0.723-0.750),0.747 (0.729-0.764),−0.034 (−0.044 to −0.023),<0.001,0.263
 Hypertension,External 2017-2018,Logistic regression,0.801,0.813,,,0.180
 Hypertension,External 2017-2018,Qwen4-35B,0.750 (0.693-0.804),,,0.004,0.270
 Hypertension,External 2017-2018,Muse-30B,0.656 (0.594-0.720),,,<0.001,0.330
 Diabetes,Full sample,Logistic regression,0.792 (0.776-0.807),0.812 (0.793-0.831),,,0.117
-Diabetes,Full sample,Qwen4-35B,0.737 (0.719-0.755),0.764 (0.742-0.786),-0.048 (-0.063 to -0.032),<0.001,0.206
+Diabetes,Full sample,Qwen4-35B,0.737 (0.719-0.755),0.764 (0.742-0.786),−0.048 (−0.063 to −0.032),<0.001,0.206
 Diabetes,External 2017-2018,Logistic regression,0.740,0.687,,,0.139
 Diabetes,External 2017-2018,Qwen4-35B,0.653 (0.578-0.726),,,<0.001,0.267
 Diabetes,External 2017-2018,Muse-30B,0.660 (0.578-0.741),,,0.017,0.350
 Depression,Full sample,Logistic regression,0.701 (0.679-0.724),0.681 (0.643-0.720),,,0.104
-Depression,Full sample,Qwen4-35B,0.657 (0.633-0.682),0.639 (0.608-0.670),-0.042 (-0.064 to -0.020),<0.001,0.173
+Depression,Full sample,Qwen4-35B,0.657 (0.633-0.682),0.639 (0.608-0.670),−0.042 (−0.064 to −0.020),<0.001,0.173
 Depression,External 2017-2018,Logistic regression,0.712,0.722,,,0.080
 Depression,External 2017-2018,Qwen4-35B,0.646 (0.527-0.763),,,0.159,0.176
 Depression,External 2017-2018,Muse-30B,0.525 (0.398-0.656),,,0.004,0.303

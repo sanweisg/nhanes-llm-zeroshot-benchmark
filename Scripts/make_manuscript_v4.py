@@ -345,7 +345,7 @@ for o in O3:
                     w_s = f"{r.auc_w:.3f} ({r.auc_w_lo:.3f}–{r.auc_w_hi:.3f})"
                 else:
                     r = fsr(o, 'Qwen4-35B'); auc_s = f"{r.auc:.3f} ({r.auc_lo:.3f}–{r.auc_hi:.3f})"
-                    b = brrd[brrd.outcome == o].iloc[0]; d_s = f"{b['diff']:.3f} ({b.lo:.3f} to {b.hi:.3f})"
+                    b = brrd[brrd.outcome == o].iloc[0]; d_s = (f"{b['diff']:.3f} ({b.lo:.3f} to {b.hi:.3f})").replace('-', '−')
                     p_s = pv(fsd[(fsd.outcome == o) & (fsd.comparison == 'Logistic vs Qwen4-35B')].iloc[0].p)
                     w_s = f"{r.auc_w:.3f} ({r.auc_w_lo:.3f}–{r.auc_w_hi:.3f})"
                 rows.append([OUTLAB[o], 'Full sample', label, auc_s, d_s, p_s, w_s, f"{r.brier:.3f}"])

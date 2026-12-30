@@ -284,7 +284,7 @@ for o in O3:
                 else:
                     r = fs[(fs.outcome == o) & (fs.model == 'Qwen4-35B')].iloc[0]; b = brrd[brrd.outcome == o].iloc[0]
                     p = fsd[(fsd.outcome == o) & (fsd.comparison == 'Logistic vs Qwen4-35B')].iloc[0].p
-                    rows.append([CN[o], setting, label, f"{r.auc:.3f} ({r.auc_lo:.3f}–{r.auc_hi:.3f})", f"{b['diff']:.3f} ({b.lo:.3f}–{b.hi:.3f})", pv(p), f"{r.auc_w:.3f} ({r.auc_w_lo:.3f}–{r.auc_w_hi:.3f})", f"{r.brier:.3f}"])
+                    rows.append([CN[o], setting, label, f"{r.auc:.3f} ({r.auc_lo:.3f}–{r.auc_hi:.3f})", (f"{b['diff']:.3f} ({b.lo:.3f}–{b.hi:.3f})").replace('-', '−'), pv(p), f"{r.auc_w:.3f} ({r.auc_w_lo:.3f}–{r.auc_w_hi:.3f})", f"{r.brier:.3f}"])
             else:
                 if label.startswith('logistic'):
                     r = ext[(ext.outcome == o) & (ext.model == 'Logistic')].iloc[0]
