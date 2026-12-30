@@ -62,13 +62,14 @@ fsl$model <- ifelse(fsl$model == "Qwen4-35B", "Qwen4-35B", "Logistic")
 extq <- read.csv("external_2017_qwen_summary.csv")
 extm <- read.csv("external_2017_muse_summary.csv")
 extt <- read.csv("external_2017_traditional.csv")
-extl <- extt[extt$model == "Logistic", c("outcome", "auc")]
+extci <- read.csv("external_2017_traditional_ci.csv")
+extl <- extci[extci$model == "Logistic", c("outcome", "auc", "auc_lo", "auc_hi")]
 # external CIs from the DeLong/bootstrap summary files
 exd <- read.csv("external_2017_delong.csv")
 extq$model <- "Qwen4-35B"
 extm$model <- "Muse-30B"
 ext <- rbind(
-  data.frame(outcome = extl$outcome, model = "Logistic", auc = extl$auc, auc_lo = NA, auc_hi = NA),
+  data.frame(outcome = extl$outcome, model = "Logistic", auc = extl$auc, auc_lo = extl$auc_lo, auc_hi = extl$auc_hi),
   extq[, c("outcome", "model", "auc", "auc_lo", "auc_hi")],
   extm[, c("outcome", "model", "auc", "auc_lo", "auc_hi")]
 )
@@ -92,7 +93,7 @@ p1 <- ggplot(d1, aes(x = auc, y = model, colour = model)) +
             hjust = -0.18, vjust = 0.35, size = 2.35, family = FONT, show.legend = FALSE) +
   facet_grid(setting ~ outcome) +
   scale_colour_manual(values = mod_col, guide = "none") +
-  scale_x_continuous(limits = c(0.55, 0.97), breaks = c(0.6, 0.7, 0.8, 0.9),
+  scale_x_continuous(limits = c(0.35, 0.97), breaks = c(0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
                      expand = expansion(mult = c(0.01, 0.01))) +
   labs(x = "AUC (95% CI)", y = NULL) +
   theme_premium() +
@@ -100,7 +101,7 @@ p1 <- ggplot(d1, aes(x = auc, y = model, colour = model)) +
         axis.line.y = element_blank(),
         axis.ticks.y = element_blank(),
         strip.text.y = element_text(angle = 0, hjust = 0, size = 8.5))
-save_all(p1, "Figure1_auc_settings", 178, 132)
+save_all(p1, "Figure1_auc_settings", 185, 135)
 
 # ---------------- Figure 2: calibration curves ----------------
 d5 <- read.csv("fig5_calibration_v2.csv")

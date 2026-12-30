@@ -1,8 +1,8 @@
-﻿# Zero-shot LLM prediction of NHANES outcomes: code and derived data
+# Zero-shot LLM prediction of NHANES outcomes: code and derived data
 
-This repository holds the analysis code, derived datasets, tables and figures for a benchmark study that compares open-source large language models (LLMs) with trained machine-learning models for predicting three individual outcomes from short NHANES 2021–2023 profiles: hypertension, diabetes and depression.
+This repository holds the analysis code, derived datasets, tables and figures for a benchmark study that compares open-weight large language models (LLMs) with trained machine-learning models for predicting three individual outcomes from short NHANES 2021–2023 profiles: hypertension, diabetes and depression.
 
-The study is a benchmark, not a new predictor. Its main findings are negative: with continuous token-probability scores and no outcome component among the predictors, a 35B LLM was not distinguishable from logistic regression for hypertension and diabetes and had lower discrimination for depression; LLM scores were miscalibrated, and independent Platt scaling fixed the Brier score without changing discrimination.
+The study is a benchmark, not a new predictor. Its main findings are negative: on the full analytic samples, a 35B LLM answering zero-shot reached lower AUC than logistic regression trained on the same eight features for all three outcomes (DeLong p < 0.001), with the same ordering under survey weights; on 300-person test sets the difference was not significant for hypertension or diabetes; LLM scores were miscalibrated, and Platt scaling fixed the Brier score without changing discrimination. A logistic model trained on about 300 labelled respondents matched the zero-shot LLM.
 
 ## Data
 
@@ -11,7 +11,7 @@ NHANES 2021–2023 (cycle L) public-use files from the US National Center for He
 `Data/nhanes_analytic_2021_v2.csv` is the derived analytic dataset (de-identified, SEQN is the public NHANES respondent code). Outcomes:
 
 - Hypertension: mean SBP ≥ 130 mmHg or mean DBP ≥ 80 mmHg (oscillometric readings) or current antihypertensive use (BPQ150 = 1).
-- Diabetes: HbA1c ≥ 6.5% or self-reported diagnosis (DIQ010 = 1).
+- Diabetes: HbA1c ≥ 6.5% or self-reported diagnosis (DIQ010 = 1). Missing HbA1c without a self-reported diagnosis was coded as no diabetes; 181 of the 5,005 respondents in the diabetes analytic sample fall in this group, and a sensitivity analysis excluding them is reported (Table S27).
 - Depression: PHQ-9 ≥ 10, scored only when all nine items were answered.
 
 Eight predictors: age, sex, race/ethnicity, education, income-to-poverty ratio, BMI, waist circumference, current smoking (SMQ020 = 1 and SMQ040 in {1, 2}). HbA1c, blood pressure, antihypertensive use and PHQ-9 items are excluded because each is part of an outcome definition.
@@ -26,28 +26,38 @@ For each outcome, 300 respondents form a stratified test set (random seed 42); t
   - Muse-Glimmer-1.5-30B (UD-Q3_K_XL), reasoning effort low, max 600 tokens (one retry at 900), basic prompt;
   - Qwen3-8B (Q4_K_M), thinking disabled, basic prompt;
   - Llama-3.1-8B-Instruct (Q4_K_M), basic prompt.
-- Continuous score: `p_yes = exp(log p_Yes) / (exp(log p_Yes) + exp(log p_No))` at the first answer position; binary answer: first word Yes/No.
+- Continuous score: `p_yes = exp(log p_Yes) / (exp(log p_Yes) + exp(log p_No))` at the token that carries the answer; binary answer: first word Yes/No.
 
-## Main results (300-person test sets)
+### Answer scoring and the 68 few-shot reruns
+
+Many Qwen4 answers are wrapped in Markdown (`**Yes**`), so the first-token log-probability is the probability of `*`, not of Yes. Answers were therefore rescored at the token that carries Yes or No (column `p_yes_source`: `first_token` or `answer_token`).
+
+Because the server returns log-probabilities only for the generated token, the Yes/No probability for the 1,100 wrapped test answers was read in a repeat call with the identical prompt. For 520 few-shot test answers the repeat call returned the opposite answer in 68 cases; the repeat answer was used. In `Data/llm_v2_qwen4.csv` the `raw` column holds the answer actually used, `raw_original` holds the first-run answer for those 68 rows, and `answer_used_from` is `rerun` or `first_run`. The per-row rerun records are in `Data/llm_v2_qwen4_rescore.csv`, `Data/llm_v2_qwen4_pending_fix.csv` and `Data/llm_v2_fewshot_stability_rescore.csv`; recomputing the few-shot positive rate from `raw_original` instead of `raw` gives 67.3% instead of 61.7% for hypertension, because it ignores the 68 rerun answers described in the Methods.
+
+## Main results
+
+300-person test sets:
 
 | Outcome | Logistic AUC | Qwen4 AUC | Muse AUC | Qwen3-8B AUC | Llama-3.1-8B AUC |
 |---|---|---|---|---|---|
-| Hypertension | 0.772 | 0.752 | 0.668 | 0.618 | 0.654 |
-| Diabetes | 0.799 | 0.760 | 0.747 | 0.704 | 0.723 |
+| Hypertension | 0.772 | 0.748 | 0.668 | 0.618 | 0.654 |
+| Diabetes | 0.799 | 0.771 | 0.747 | 0.704 | 0.723 |
 | Depression | 0.749 | 0.664 | 0.676 | 0.616 | 0.622 |
 
-External validation (NHANES 2017–2018, 300 per outcome): logistic regression AUC 0.801, 0.740 and 0.712; Qwen4-35B 0.756, 0.651 and 0.646 (DeLong p versus logistic regression 0.006, <0.001 and 0.159).
+Qwen4 versus logistic regression DeLong p = 0.160, 0.299 and 0.006. Qwen4 positive rates: 64.0%, 25.0% and 20.3% against observed 55.0%, 16.3% and 12.7%. Independent Platt scaling reduced Qwen4 Brier scores from 0.261/0.175/0.198 to 0.207/0.118/0.107 with AUC unchanged.
 
-Qwen4 vs logistic regression DeLong p = 0.218, 0.147 and 0.006. Qwen4 positive rates: 64.0%, 25.0% and 20.3% against observed 55.0%, 16.3% and 12.7%. Independent Platt scaling reduced Qwen4 Brier scores from 0.254/0.176/0.198 to 0.207/0.120/0.107 with AUC unchanged.
+Full-sample evaluation (Qwen4 zero-shot vs five-fold out-of-fold trained models): AUC 0.737, 0.737 and 0.657 for Qwen4 against 0.767, 0.792 and 0.701 for logistic regression (DeLong p < 0.001 for all three); survey-weighted AUC 0.747, 0.764 and 0.639 against 0.780, 0.812 and 0.681, with paired weighted differences −0.034, −0.048 and −0.042 (balanced repeated replication, 64 replicates, Fay 0.5).
 
-Full-sample evaluation (Qwen4 zero-shot vs five-fold out-of-fold trained models): AUC 0.739, 0.735 and 0.657 for Qwen4 against 0.767, 0.792 and 0.701 for logistic regression (DeLong p < 0.001 for all three); survey-weighted AUC 0.749, 0.764 and 0.639 against 0.780, 0.812 and 0.681 with non-overlapping balanced-repeated-replication intervals.
+External validation (NHANES 2017–2018, 300 per outcome): logistic regression AUC 0.801, 0.740 and 0.712; Qwen4-35B 0.750, 0.653 and 0.646 (DeLong p versus logistic regression 0.004, <0.001 and 0.159); Muse-30B 0.656, 0.660 and 0.525.
+
+Learning curve (logistic regression on n labelled respondents, 300-person test sets, mean of 20 draws): hypertension 0.758 at n = 300 and 0.772 at the full training set; diabetes 0.772 and 0.799; depression 0.693 and 0.749. Zero-shot Qwen4 reached 0.748, 0.771 and 0.664.
 
 ## Layout
 
-- `Scripts/` — analysis code; `README.txt` gives the run order (1–26).
-- `Data/` — derived analytic dataset, test sets, per-respondent LLM outputs, summary tables, filled TRIPOD+AI and TRIPOD-LLM checklists.
-- `Tables/` — main manuscript tables (CSV).
-- `Figures/` — seven figures as PDF and 300 dpi TIFF, rendered with R 4.6.1 and ggplot2 4.0.3 (`Scripts/make_figures_v3.R`).
+- `Scripts/` — analysis code; `README.txt` gives the run order.
+- `Data/` — derived analytic dataset, test sets, per-respondent LLM outputs (including rescore records), summary tables, filled TRIPOD+AI and TRIPOD-LLM checklists.
+- `Tables/` — main manuscript tables (CSV): `table1_characteristics.csv`, `table2_test_set.csv`, `table3_full_external.csv`.
+- `Figures/` — main figures 1–4 as PDF and 300 dpi TIFF; `Figures/Supplementary_Figures/` — Figures S1–S4. Rendered with R 4.6.1 and ggplot2 4.0.3 (`Scripts/make_figures_v5.R`).
 
 ## Reproduce
 
@@ -55,12 +65,11 @@ Python 3.12 with pandas 2.3, numpy, scikit-learn 1.9, xgboost 3.4, lightgbm 4.7,
 
 ## Notes
 
-- External validation used NHANES 2017–2018 (cycle J) with 300 respondents per outcome; trained models were applied unchanged and Qwen4-35B answered the basic prompt zero-shot. Muse-30B was also run on the external sample with the basic prompt and low reasoning effort (AUC 0.656, 0.660 and 0.525).
-- The HbA1c sensitivity analysis was run for Qwen4-35B, Muse-30B and the four trained models on the 292 test respondents with HbA1c measured.
+- External validation used NHANES 2017–2018 (cycle J) with 300 respondents per outcome; trained models were applied unchanged and Qwen4-35B answered the basic prompt zero-shot. Muse-30B was also run on the external sample with the basic prompt and low reasoning effort (AUC 0.656, 0.660 and 0.525). Muse was not evaluated on the full samples.
+- The HbA1c sensitivity analysis was run for Qwen4-35B, Muse-30B and the four trained models on the 292 test respondents with HbA1c measured; a full-sample sensitivity analysis excluded the 181 respondents with missing HbA1c and no self-reported diagnosis (Table S27).
+- Calibration was also checked in the full samples (five-fold cross-fitted Platt scaling) and by transferring the 2021–2023 calibration parameters to the 2017–2018 sample (Tables S25 and S26).
 - Subgroup estimates are descriptive; no design-based variance estimation was performed.
 
 ## License
 
 Code: MIT (`LICENSE`). Derived data, tables and figures: CC BY 4.0.
-
-

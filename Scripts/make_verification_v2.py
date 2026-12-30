@@ -115,7 +115,16 @@ p('全样本校准（v3_fullsample_calibration.csv，脚本 v3_fullsample_calib_
 p('全样本亚组（v3_fullsample_subgroups.csv）：按性别、教育、年龄、种族在 4,440–5,005 人上计算观测与预测阳性率及平衡准确率，样本量远大于测试集亚组（测试集教育亚组仅 32–62 人），置信区间明显更窄。')
 p('外部验证校准转移（v3_external_calibration_transfer.csv）：把 2021–2023 校准集拟合的 Platt 参数原样用于 2017–2018，Qwen4 Brier 0.270→0.202（高血压）、0.267→0.154（糖尿病）、0.176→0.080（抑郁），校准斜率 0.186→0.909、0.119→0.491、0.144→0.816。')
 p('糖尿病缺 HbA1c 敏感性（v3_diabetes_missing_sensitivity.csv）：292 名有 HbA1c 者的 AUC 为 0.772（Qwen4）/0.746（Muse）/0.799（logistic），与全 300 人的 0.772/0.746/0.799 相同；缺失 HbA1c 的 8 人不改变结论。')
-p('正文改动清单：删去 “These are deployment constraints, not only a model comparison.”；决策曲线段由“只报糖尿病 0.3 阈值”改为三个结局整条曲线（0.2–0.5 平均净获益：logistic 0.355/0.029/0.005，Qwen4 原始 0.329/−0.004/−0.054，Platt 0.340/0.027/0.002，Muse 0.332/−0.028/−0.050）；标题缩短；补 Brown 2025、Ko 2026、Wingert 2026 三篇文献（参考文献 20–22）；补回运行时间、公平性、适用场景、未来研究、方案与注册等段落。')
+p('正文改动清单：删去 “These are deployment constraints, not only a model comparison.”；决策曲线段由“只报糖尿病 0.3 阈值”改为三个结局整条曲线（0.2–0.5 平均净获益：logistic 0.355/0.029/0.005，Qwen4 原始 0.329/−0.004/−0.054，Platt 0.340/0.027/0.002，Muse 0.332/−0.028/−0.050）；标题缩短；补 Brown 2025（现为文献 19）；补回运行时间、公平性、适用场景、未来研究、方案与注册等段落。')
+
+h('10. v6 修正（2026-12-30，按第三方审稿意见）')
+p('1) 文献：删除原 [1]（arXiv:2612.02538，讲的是不看数据估计未发表汇总数字，与“读一段档案就预测”无关，且无作者名）；删除 Ko 2026 与 Wingert 2026（原文是 GPT-4o 准确率高于 LightGBM，方向与本文相反，不能用来支持“训练模型更好”）；讨论中相应句子已删。现参考文献 19 条，正文引用已整体重编号。')
+p('2) 图 1：外部验证面板原先把坐标轴下限设为 0.55，导致 Qwen4 抑郁的 95% CI 下界 0.527 与 Muse 的 0.525 被裁掉；现已改为 0.35–0.97，并补上外部 logistic 回归的 bootstrap 95% CI（external_2017_traditional_ci.csv，2,000 次重抽）。')
+p('3) 糖尿病缺 HbA1c 敏感性：全样本 5,005 人中有 181 人 HbA1c 缺失且无自报诊断，全部记为糖尿病=0；原敏感性分析只做了测试集 292 人。现补全样本分析（v3_diabetes_missing_fullsample_summary.csv）：排除 181 人后 n=4,824（812 例），Qwen4 AUC 0.738、logistic 0.793（加权 0.766 与 0.813，BRR 配对差 −0.047，95% CI −0.063 至 −0.031），与主分析 0.737/0.792 基本一致；表 S27。')
+p('4) 全样本校准与外部校准转移：v3_fullsample_calibration.csv 与 v3_external_calibration_transfer.csv 的数字原已算出但未写入稿件，现写入 Results 3.5 与表 S25、S26。全样本原始 Qwen4 斜率 0.188/0.198/0.144，五折交叉拟合 Platt 后 Brier 0.204/0.124/0.106；2021–2023 校准参数原样用于 2017–2018，Brier 0.270→0.202、0.267→0.154、0.176→0.080，斜率 0.186/0.119/0.144→0.909/0.491/0.816。局限段同步改写。')
+p('5) 少样本 68 条重跑：llm_v2_qwen4.csv 中 raw 列原先保存首轮答案（**Yes**/**No**），pred 与 p_yes 用重跑答案，两者不一致会被误读。现新增 raw_original（首轮答案）与 answer_used_from（first_run/rerun）两列，raw 改为实际采用的答案，文件自洽；重跑明细 llm_v2_qwen4_rescore.csv、llm_v2_qwen4_pending_fix.csv、llm_v2_fewshot_stability_rescore.csv 已放入仓库 Data。')
+p('6) 数据与代码可用性：代码与派生数据在 https://github.com/sanweisg/nhanes-llm-zeroshot-benchmark（公开仓库），正文 Data availability 已写明，与“可向通讯作者索取”不再矛盾；仓库 README 的数字已同步为最新值。')
+p('7) AI 使用声明：由“仅 DeepSeek”改为“DeepSeek 用于分析、代码与起草；另用其他大语言模型检查稿件与代码的错误”。')
 
 doc.save(out)
 print("saved", out)
