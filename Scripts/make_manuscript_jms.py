@@ -15,10 +15,10 @@ os.makedirs(JMS, exist_ok=True)
 d = Document(SRC)
 
 ABSTRACT = {
- 'Background:': 'Background: Large language models (LLMs) can turn a survey row into text and return a prediction without task-specific training. How such predictions compare with trained models is unclear.',
- 'Methods:': 'Methods: We analysed NHANES 2021–2023 adults for hypertension, diabetes and depression, using eight features (age, sex, race/ethnicity, education, income-to-poverty ratio, BMI, waist circumference, current smoking) excluding outcome components. Each outcome had a stratified 300-person test set (seed 42). Logistic regression, random forest, XGBoost and LightGBM were trained; Qwen4-35B-A3B answered three zero-shot prompts and Muse-Glimmer-1.5-30B one, scored from Yes/No token log-probabilities. AUC differences used the DeLong test; Platt scaling used a separate sample; comparisons were repeated on the full samples and in NHANES 2017–2018.',
- 'Results:': 'Results: Analytic samples were 4,963, 5,005 and 4,440. On the test sets, AUC for logistic regression, Qwen4 and Muse was 0.772, 0.748 and 0.668 (hypertension), 0.799, 0.771 and 0.747 (diabetes), and 0.749, 0.664 and 0.676 (depression). Qwen4 classified 64.0%, 25.0% and 20.3% positive against 55.0%, 16.3% and 12.7%, and Platt scaling lowered Brier scores from 0.261, 0.175 and 0.198 to 0.207, 0.118 and 0.107 without changing AUC. On the full samples Qwen4 reached 0.737, 0.737 and 0.657 against 0.767, 0.792 and 0.701 (p < 0.001 for all). In NHANES 2017–2018, Qwen4 reached 0.750, 0.653 and 0.646 against 0.801, 0.740 and 0.712.',
- 'Conclusions:': 'Conclusions: Zero-shot LLMs did not match trained models on the same eight features. Calibration corrected the Brier score but not discrimination. Trained models remain the appropriate default for individual-level prediction from structured survey data.',
+ 'Background:': 'Background: Large language models (LLMs) can turn a survey row into text and return a prediction without task-specific training. Whether such predictions compare with models trained on the same variables, and whether they can be read as risks, is unclear.',
+ 'Methods:': 'Methods: We analysed NHANES 2021–2023 adults for hypertension, diabetes and depression with eight features excluding outcome components. Logistic regression, random forest, XGBoost and LightGBM were trained; Qwen4-35B-A3B answered three zero-shot prompts and Muse-Glimmer-1.5-30B one, scored from Yes/No token probabilities. The primary comparison used the full analytic samples (4,963, 5,005 and 4,440) with survey-weighted AUC and DeLong tests; 300-person test sets carried prompt, calibration and threshold analyses, and NHANES 2017–2018 provided external validation. A learning curve compared zero-shot LLMs with logistic regression trained on 50–2,000 labelled respondents.',
+ 'Results:': 'Results: On the full samples, Qwen4 reached AUC 0.737, 0.737 and 0.657 against 0.767, 0.792 and 0.701 for logistic regression (differences 0.030, 0.055 and 0.044; p < 0.001 for all); survey-weighted AUC gave the same ordering. On the test sets Qwen4 reached 0.748, 0.771 and 0.664 (difference from logistic regression p = 0.160, 0.299 and 0.006), and in 2017–2018 0.750, 0.653 and 0.646 against 0.801, 0.740 and 0.712. Qwen4 over-classified positive cases (64.0%, 25.0% and 20.3% against 55.0%, 16.3% and 12.7%); Platt scaling lowered Brier scores from 0.261, 0.175 and 0.198 to 0.207, 0.118 and 0.107 without changing AUC. Logistic regression trained on 300 labelled respondents matched zero-shot Qwen4.',
+ 'Conclusions:': 'Conclusions: Zero-shot LLMs ranked respondents slightly worse than trained models and their probabilities were miscalibrated. Calibration corrected the level of predicted risk but not the ranking; trained models remain the default.',
 }
 
 def set_text(p, text):
@@ -74,14 +74,14 @@ def find_para(prefix):
     return None
 
 eth = find_para('Ethics approval.')
-if eth is not None:
+if eth is not None and find_para('Consent to participate.') is None:
     np_ = copy.deepcopy(eth._p); eth._p.addnext(np_)
     set_text(Paragraph(np_, eth._parent), 'Consent to participate. Not applicable; the analysis used public, de-identified data.')
     np2 = copy.deepcopy(eth._p); np_.addnext(np2)
     set_text(Paragraph(np2, eth._parent), 'Consent for publication. Not applicable.')
 
 fund = find_para('Funding.')
-if fund is not None:
+if fund is not None and find_para('Acknowledgements.') is None:
     np_ = copy.deepcopy(fund._p); fund._p.addnext(np_)
     set_text(Paragraph(np_, fund._parent), 'Acknowledgements. Not applicable.')
 

@@ -25,7 +25,7 @@ def h(text):
 t = doc.add_paragraph(); t.alignment = WD_ALIGN_PARAGRAPH.CENTER
 r = t.add_run('论文来源、创新点、包装与数据说明（v3，供第三方 AI 核验）'); r.bold = True; r.font.size = Pt(14); r.font.name = 'Times New Roman'
 r._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'), '宋体')
-p('稿件：Zero-Shot Prediction of Cardiometabolic and Mental Health Outcomes from National Survey Profiles by Open-Source Large Language Models: A Benchmark Against Traditional Machine Learning on NHANES 2021–2023', size=9.5)
+p('稿件：Discrimination and Calibration of Zero-Shot Open-Weight Language Models for Predicting Chronic Conditions from Survey Data: A Benchmark Against Trained Models in NHANES 2021–2023', size=9.5)
 p('作者：闫锦路，华北理工大学公共卫生学院；ORCID 0009-0002-5072-3509。本文件只陈述已发生的事实与已跑出的数字，未核实的推测会明确标注。v1 已按第三方审计意见废弃，本文件只对应 v2/v3。', size=9.5)
 
 h('1. 一句话概括')
@@ -98,15 +98,24 @@ p('校准斜率（v2_calibration_slope.csv）：原始 Qwen4 为 0.197/0.260/0.1
 p('平衡准确率与 Brier 的 bootstrap 95% CI（v2_bacc_brier_ci.csv）：Qwen4 平衡准确率 0.678（0.624–0.731）、0.680（0.606–0.756）、0.610（0.531–0.693）；Brier 0.261（0.215–0.306）、0.175（0.140–0.210）、0.198（0.158–0.238）。')
 p('决策曲线（v2_dca.csv）：阈值 0.30 时高血压净获益 Logistic 0.384、Qwen4 原始 0.360、Platt 0.377、Muse 0.367（全部治疗 0.357）；糖尿病 0.040、0.016、0.049、0.010；抑郁 −0.003、−0.039、0.000、−0.018。')
 p('少样本稳定性（v2_fewshot_stability_summary.csv）：三组随机示例下 AUC 均值 0.738（SD 0.015）、0.764（0.026）、0.702（0.039）；判阳率范围 61.7–79.0%、52.7–64.7%、29.3–61.7%；三组答案全一致比例 87.3%、88.3%、75.3%。')
-p('HbA1c 敏感性（v2_hba1c_sensitivity.csv，292 名有 HbA1c 的糖尿病测试对象）：Qwen4 AUC 0.762→0.941（Brier 0.176→0.160，判阳率 24.7%→32.5%），Muse AUC 0.746→0.813（Brier 0.301→0.041，判阳率 38.7%→12.7%），Logistic 0.799→0.952，随机森林 0.792→0.975，XGBoost 0.784→0.962，LightGBM 0.771→0.963；观测患病率 16.8%（49/292）。Muse 原始输出 292/292 为 stop，Yes 37 / No 255。')
+p('HbA1c 敏感性（v2_hba1c_sensitivity.csv，292 名有 HbA1c 的糖尿病测试对象）：Qwen4 AUC 0.772→0.941（Brier 0.175→0.160，判阳率 24.7%→32.5%），Muse AUC 0.746→0.813（Brier 0.301→0.041，判阳率 38.7%→12.7%），Logistic 0.799→0.952，随机森林 0.792→0.975，XGBoost 0.784→0.962，LightGBM 0.771→0.963；观测患病率 16.8%（49/292）。Muse 原始输出 292/292 为 stop，Yes 37 / No 255。')
 p('两个 8B 模型（v2_small_models_summary.csv）：Qwen3-8B AUC 0.618/0.704/0.616，Llama-3.1-8B-Instruct 0.654/0.723/0.622；判阳率 Qwen3-8B 75.0%/59.7%/55.0%，Llama 63.0%/56.0%/0.7%。')
 p('成本与延迟（v2_cost.csv）：Qwen4 2,700 次共 2,446 秒（0.91 秒/次）；Muse 900 次共 24,529 秒（27.25 秒/次）；Muse 运行时显存 11,143 MiB / 12,282 MiB。')
 p('报告规范：TRIPOD+AI（52 条，含子条目）与 TRIPOD-LLM（49 条）逐项对应表见补充材料表 S6、S7（tripod_ai_checklist_filled.csv、tripod_llm_checklist_filled.csv）。')
-p('图：figures_v4 下 7 幅图（每幅含 PDF、300 dpi TIFF 与预览 PNG），均由科研绘图工作台自带 R 4.6.1 + ggplot2 4.0.3 的 make_figures_v4.R 生成；v4 为重新设计的期刊风格版（统一配色、Arial 字体、去边框的横向森林图式图 1、哑铃图式图 4），图中数字与 v3 完全相同。')
+p('图：现行为 v5 版式，正文 4 幅（figures_v5：Figure1_auc_settings 三面板 AUC、Figure2_calibration、Figure3_prompt_sensitivity、Figure4_learning_curve），补充图 4 幅（旧 Figure4–7 移至 Supplementary_Figures，编号 S1–S4）；全部由科研绘图工作台 R 4.6.1 + ggplot2 4.0.3 的 make_figures_v5.R 生成，300 dpi TIFF + cairo_pdf + 预览 PNG。旧 figures_v4 的 7 幅图保留在磁盘，未删除。')
+p('结构：2026-12-30 按审稿视角重排为 3 张表 + 4 幅图。表 1 基线，表 2 测试集判别与校准，表 3 全样本与外部验证合并；原表 3（提示词）、表 5（校准）、表 6（年龄亚组）与图 4–7 的内容移入补充材料（表 S1、S2、S13、S22、S23；图 S1–S4）。正文先报全样本主比较（表 3、图 1B），再报测试集（表 2、图 1A）、外部验证（图 1C）、校准（图 2）、提示词（图 3）、学习曲线（图 4）。正文词数约 3,876（原约 4,680），摘要 266 词。')
 p('配置：全部论文数据（含新增分析）均用原配置：llama.cpp b13435、温度 0、无投机解码、无 -fa、top-10 对数概率；未用 draft 加速跑论文数据。')
 p('全样本评估（v2_fullsample_summary.csv，Qwen4 14,408 次调用全部 stop；传统模型 5 折折外预测）：AUC Qwen4 0.737/0.737/0.657，Logistic 0.767/0.792/0.701，RF 0.761/0.791/0.698，XGB 0.752/0.781/0.676，LGB 0.749/0.781/0.663；DeLong（Logistic vs Qwen4）p 均 <0.001（差值 0.030/0.055/0.044）。加权 AUC（BRR，64 次重复，Fay 0.5）Qwen4 0.747/0.764/0.639，Logistic 0.780/0.812/0.681；配对差值（Qwen4−Logistic）−0.034/−0.048/−0.042，95% CI 均不含 0。数据在 llm_fullsample_qwen4.csv、traditional_oof_fullsample.csv、v2_fullsample_summary.csv、v2_fullsample_delong.csv。')
 p('外部验证（NHANES 2017–2018，每结局 300 人，seed 42）：传统模型用 2021–2023 训练集拟合并原样应用，Qwen4 用基础提示零样本作答（900 次调用，724 秒）。AUC：Logistic 0.801/0.740/0.712，Qwen4 0.750（0.693–0.804）/0.653（0.578–0.726）/0.646（0.527–0.763）；DeLong p（Logistic vs Qwen4）= 0.004/<0.001/0.159。观测患病率 56.0%/19.0%/8.7%。数据在 rep2017/nhanes_analytic_2017_v2.csv、test300_2017_*.csv、external_2017_*.csv、llm_external_2017_qwen4.csv。Muse 外部验证：AUC 0.656/0.660/0.525（DeLong 对 logistic p = <0.001/0.017/0.004），数据在 llm_external_2017_muse.csv、external_2017_muse_*.csv。')
 
+
+h('9. v5 新增分析与结构（2026-12-30）')
+p('学习曲线（v3_learning_curve.csv，脚本 v3_learning_curve.py）：在 2021–2023 训练集内随机抽取 n=50/100/200/300/500/1000/2000 名有标注者训练 logistic（每档 20 次、按结局分层、同一套预处理），在同一 300 人测试集评估。AUC 均值：高血压 0.722/0.722/0.745/0.758/0.764/0.768/0.770（全训练集 0.772）；糖尿病 0.704/0.749/0.761/0.772/0.787/0.793/0.793（0.799）；抑郁 0.630/0.643/0.692/0.693/0.711/0.727/0.742（0.749）。Qwen4 零样本为 0.748/0.771/0.664，故约 300 名标注者时 logistic 与零样本 LLM 持平（高血压 0.758 对 0.748；糖尿病 0.772 对 0.771），抑郁高 0.03。')
+p('全样本校准（v3_fullsample_calibration.csv，脚本 v3_fullsample_calib_subgroups.py）：Qwen4 原始 Brier 0.263/0.206/0.173，校准斜率 0.188/0.198/0.144，截距 0.000/−1.250/−1.523；5 折交叉拟合 Platt 后 Brier 0.204/0.124/0.106。logistic 5 折折外 Brier 0.193/0.117/0.104，斜率 0.981/0.979/0.921。结论与测试集一致：原始概率偏高、斜率远低于 1。')
+p('全样本亚组（v3_fullsample_subgroups.csv）：按性别、教育、年龄、种族在 4,440–5,005 人上计算观测与预测阳性率及平衡准确率，样本量远大于测试集亚组（测试集教育亚组仅 32–62 人），置信区间明显更窄。')
+p('外部验证校准转移（v3_external_calibration_transfer.csv）：把 2021–2023 校准集拟合的 Platt 参数原样用于 2017–2018，Qwen4 Brier 0.270→0.202（高血压）、0.267→0.154（糖尿病）、0.176→0.080（抑郁），校准斜率 0.186→0.909、0.119→0.491、0.144→0.816。')
+p('糖尿病缺 HbA1c 敏感性（v3_diabetes_missing_sensitivity.csv）：292 名有 HbA1c 者的 AUC 为 0.772（Qwen4）/0.746（Muse）/0.799（logistic），与全 300 人的 0.772/0.746/0.799 相同；缺失 HbA1c 的 8 人不改变结论。')
+p('正文改动清单：删去 “These are deployment constraints, not only a model comparison.”；决策曲线段由“只报糖尿病 0.3 阈值”改为三个结局整条曲线（0.2–0.5 平均净获益：logistic 0.355/0.029/0.005，Qwen4 原始 0.329/−0.004/−0.054，Platt 0.340/0.027/0.002，Muse 0.332/−0.028/−0.050）；标题缩短；补 Brown 2025、Ko 2026、Wingert 2026 三篇文献（参考文献 20–22）；补回运行时间、公平性、适用场景、未来研究、方案与注册等段落。')
 
 doc.save(out)
 print("saved", out)

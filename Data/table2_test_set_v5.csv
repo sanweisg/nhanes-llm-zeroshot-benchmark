@@ -1,0 +1,19 @@
+outcome,model,auc_ci,auc_diff_vs_logistic,delong_p,brier,cal_slope
+Hypertension,Logistic regression,0.772 (0.718-0.826),Reference,,0.192,0.984
+Hypertension,Random forest,0.758,,,0.198,
+Hypertension,XGBoost,0.754,,,0.200,
+Hypertension,LightGBM,0.753,,,0.201,
+Hypertension,Qwen4-35B (basic),0.748 (0.689-0.802),0.024 (-0.011 to 0.059),0.160,0.261,0.197
+Hypertension,Muse-30B,0.668 (0.605-0.728),0.104 (0.053 to 0.156),<0.001,0.320,
+Diabetes,Logistic regression,0.799 (0.736-0.860),Reference,,0.114,1.015
+Diabetes,Random forest,0.792,,,0.115,
+Diabetes,XGBoost,0.785,,,0.119,
+Diabetes,LightGBM,0.771,,,0.120,
+Diabetes,Qwen4-35B (basic),0.771 (0.692-0.839),0.028 (-0.025 to 0.081),0.299,0.175,0.260
+Diabetes,Muse-30B,0.747 (0.663-0.822),0.052 (-0.015 to 0.120),0.130,0.303,
+Depression,Logistic regression,0.749 (0.667-0.824),Reference,,0.101,1.230
+Depression,Random forest,0.720,,,0.104,
+Depression,XGBoost,0.697,,,0.111,
+Depression,LightGBM,0.687,,,0.113,
+Depression,Qwen4-35B (basic),0.664 (0.570-0.743),0.085 (0.029 to 0.146),0.006,0.198,0.149
+Depression,Muse-30B,0.676 (0.561-0.782),0.073 (-0.018 to 0.168),0.123,0.267,
