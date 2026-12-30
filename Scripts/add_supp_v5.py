@@ -55,8 +55,8 @@ def table(d, df, caption, note=None, fs=7.6):
 
 d = Document(PATH)
 for p in d.paragraphs:
-    if p.text.strip().startswith('Tables S1–S27'):
-        t = p.text.replace('Tables S1–S27', 'Tables S1–S28').replace(
+    if p.text.strip().startswith('Tables S1–S24'):
+        t = p.text.replace('Tables S1–S24', 'Tables S1–S28').replace(
             'S27: diabetes analysis excluding 181 respondents with missing HbA1c and no self-report.',
             'S27: diabetes analysis excluding 181 respondents with missing HbA1c and no self-report, trained models refitted. S28: the same exclusion on the test set.')
         for r in p.runs[1:]: r.text = ''
