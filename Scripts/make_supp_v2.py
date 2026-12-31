@@ -221,21 +221,23 @@ table(sup, d8_tab, 'Table S19. DeLong tests for the two 8B models against logist
 
 # ---------- S20-S21: full-sample evaluation ----------
 fs = pd.read_csv(os.path.join(BASE, "v2_fullsample_summary.csv"))
+fs = pd.concat([fs, pd.read_csv(os.path.join(BASE, "v3_fullsample_muse_summary.csv"))], ignore_index=True)
 fs["outcome"] = fs["outcome"].map(outlab)
 fs_tab = fs[["outcome", "model", "n", "auc", "auc_lo", "auc_hi", "auc_w", "auc_w_lo", "auc_w_hi", "bacc", "brier", "yes_rate", "true_rate"]].copy()
 for c in ["auc", "auc_lo", "auc_hi", "auc_w", "auc_w_lo", "auc_w_hi", "bacc", "brier", "yes_rate", "true_rate"]:
     fs_tab[c] = fs_tab[c].map(lambda x: fmt(x))
 fs_tab["n"] = fs_tab["n"].astype(str)
 fs_tab.columns = ["Outcome", "Model", "n", "AUC", "AUC low", "AUC high", "Weighted AUC", "wAUC low", "wAUC high", "Balanced accuracy", "Brier", "Positive rate", "Observed rate"]
-table(sup, fs_tab, 'Table S20. Full-sample evaluation: Qwen4-35B zero-shot against five-fold out-of-fold predictions of the trained models.', 'Note. AUC CIs from 1,000 bootstrap resamples; weighted AUC (WTMEC2YR) CIs from balanced repeated replication (64 replicates, Fay 0.5) using SDMVSTRA and SDMVPSU. Balanced accuracy, positive rate and observed rate use the 0.5 threshold.', fs=6.6)
+table(sup, fs_tab, 'Table S20. Full-sample evaluation: Qwen4-35B and Muse-30B zero-shot against five-fold out-of-fold predictions of the trained models.', 'Note. AUC CIs from 1,000 bootstrap resamples; weighted AUC (WTMEC2YR) CIs from balanced repeated replication (64 replicates, Fay 0.5) using SDMVSTRA and SDMVPSU. Balanced accuracy, positive rate and observed rate use the 0.5 threshold. Muse-30B answered in a separate run on a different GPU (Table S29).', fs=6.6)
 
 fdel = pd.read_csv(os.path.join(BASE, "v2_fullsample_delong.csv"))
+fdel = pd.concat([fdel, pd.read_csv(os.path.join(BASE, "v3_fullsample_muse_delong.csv"))], ignore_index=True)
 fdel["outcome"] = fdel["outcome"].map(outlab)
 fdel_tab = fdel.copy()
 for c in ["auc1", "auc2", "z"]: fdel_tab[c] = fdel_tab[c].map(lambda x: fmt(x, 3))
 fdel_tab["p"] = fdel_tab["p"].map(lambda x: "<0.001" if x < 0.001 else fmt(x, 4))
 fdel_tab.columns = ["Outcome", "Comparison", "AUC 1", "AUC 2", "z", "p"]
-table(sup, fdel_tab, 'Table S21. DeLong tests on the full analytic samples.', 'Note. Trained models use out-of-fold predictions; Qwen4-35B uses the basic prompt.', fs=7.4)
+table(sup, fdel_tab, 'Table S21. DeLong tests on the full analytic samples.', 'Note. Trained models use out-of-fold predictions; Qwen4-35B and Muse-30B use the basic prompt.', fs=7.4)
 
 h1(sup, 'Prompt texts')
 para(sup, 'Basic prompt (Qwen4 and Muse): “You are a health survey assistant. Based on the respondent profile below, predict whether this person has {hypertension | diabetes | depression}. Reply with exactly one word: Yes or No. Age: … Sex: … Race/ethnicity: … Education: … Income-to-poverty ratio: … BMI: … Waist circumference: … cm Current smoker: … Answer:”', indent=False)

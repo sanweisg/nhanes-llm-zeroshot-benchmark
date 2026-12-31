@@ -56,8 +56,11 @@ test$model[test$model == "Muse-30B reasoning"] <- "Muse-30B"
 test$setting <- "A  Test set (n = 300)"
 fs <- read.csv("v2_fullsample_summary.csv")
 fsl <- fs[fs$model %in% c("Logistic", "Qwen4-35B"), c("outcome", "model", "auc", "auc_lo", "auc_hi")]
+fsm <- read.csv("v3_fullsample_muse_summary.csv")
+fsm$model <- "Muse-30B"
+fsl <- rbind(fsl, fsm[, c("outcome", "model", "auc", "auc_lo", "auc_hi")])
 fsl$setting <- "B  Full sample"
-fsl$model <- ifelse(fsl$model == "Qwen4-35B", "Qwen4-35B", "Logistic")
+fsl$model <- ifelse(fsl$model == "Qwen4-35B", "Qwen4-35B", ifelse(fsl$model == "Muse-30B", "Muse-30B", "Logistic"))
 
 extq <- read.csv("external_2017_qwen_summary.csv")
 extm <- read.csv("external_2017_muse_summary.csv")
@@ -87,8 +90,8 @@ d1 <- d1[!is.na(d1$auc), ]
 d1$has_ci <- !is.na(d1$auc_lo)
 
 p1 <- ggplot(d1, aes(x = auc, y = model, colour = model)) +
-  geom_errorbar(aes(xmin = auc_lo, xmax = auc_hi), width = 0, linewidth = 0.55, orientation = "y", na.rm = TRUE) +
-  geom_point(size = 2.1) +
+  geom_point(size = 1.15) +
+  geom_errorbar(aes(xmin = auc_lo, xmax = auc_hi), width = 0, linewidth = 0.85, orientation = "y", na.rm = TRUE) +
   geom_text(aes(x = ifelse(is.na(auc_hi), auc, auc_hi), label = sprintf("%.3f", auc)),
             hjust = -0.18, vjust = 0.35, size = 2.35, family = FONT, show.legend = FALSE) +
   facet_grid(setting ~ outcome) +

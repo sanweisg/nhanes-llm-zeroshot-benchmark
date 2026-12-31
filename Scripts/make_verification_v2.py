@@ -135,7 +135,9 @@ p('5) 英文正文 3,562 词（1 Introduction 到 5 Conclusions，含小标题�
 p('5b) 计数口径逐版收紧：3,996 → 3,720（加图注表注 3,989）→ 3,644（加图注、表注、表题 3,948）→ 3,659（加图注、表注、表题 3,981）→ 3,562（加图注、表注、表题 3,884，附录已移出正文）。若投稿系统把附录、表题、表注都算入，现为 3,884，仍低于 4,000。')
 p('5c) 2026-12-31 修订：结论改为“全样本比较只有 Qwen4”；引言删去“尚未在这一场景检验”的填补空白式说法；token 概率一句删去 [8,9]（TRIPOD 规范不是出处）；2.4 加“P 值为描述性、未做多重比较校正”；表 2 注补 Muse 校准斜率见 S18 与二值说明；[7] 补 Kuo 全名、[13] 补 Kim 20(5): 493–503。')
 p('7) 补充材料生成脚本 add_supp_v5.py（生成 S25–S28）已放入仓库 Scripts/ 与审阅包 04_脚本；仓库 Scripts/README.txt 已补上 add_supp_v3/v4/v5 的运行顺序。S28 只依赖 v3_diabetes_missing_test_refit_summary.csv 与 v3_diabetes_missing_test_refit_delong.csv。')
-p('6) 期刊投稿指南页仍无法访问（link.springer.com 连接中断、PubMed 返回人机验证），摘要上限、图表数量与参考文献样式仍需投稿前在系统内核对。')
+p('6) 2026-12-31 已拿到 JMS 官方 2026 Submission Guidelines（Springer 媒体库 docx，10916_JOMS_Submission_Guidelines_CMS_Content_2026.docx）：Research 类型正文 ≤4,000 词（不含摘要、参考文献、表、图注）、结构化摘要 ≤250 词、图表与参考文献不限；组合图 ≥600 dpi；要求上传报告清单并在 Methods 引用；要求 Data Availability Statement、AI 使用披露含工具名/版本/日期/访问方式/提示词/人工核查。')
+p('6b) 据此已做：JMS 摘要压到 250 词；正文+图注+表题+表注 3,884 词（正文 3,562）；全部 TIFF 重出为 600 dpi；Methods 引用 Tables S6/S7；AI 披露补版本时段、访问方式、代表性提示与核查流程；新增 Model_card_and_Datasheet.docx（JMS 鼓励）；Cover Letter 改写为对接 JMS 范围（部署约束、负结果、清单与代码）。')
+p('6c) 15 条带 DOI 的参考文献已逐条用 Crossref API 核对卷期页与首作者，全部一致；[1] arXiv:2605.24417 已用 arXiv API 核对存在；[10] NHANES 官网链接保留。')
 
 doc.save(out)
 print("saved", out)
