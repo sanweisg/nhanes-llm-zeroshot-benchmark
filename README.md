@@ -2,7 +2,7 @@
 
 This repository holds the analysis code, derived datasets, tables and figures for a benchmark study that compares open-weight large language models (LLMs) with trained machine-learning models for predicting three individual outcomes from short NHANES 2021–2023 profiles: hypertension, diabetes and depression.
 
-The study is a benchmark, not a new predictor. Its main findings are negative: on the full analytic samples, a 35B LLM answering zero-shot reached lower AUC than logistic regression trained on the same eight features for all three outcomes (DeLong p < 0.001), with the same ordering under survey weights; on 300-person test sets the difference was not significant for hypertension or diabetes; LLM scores were miscalibrated, and Platt scaling fixed the Brier score without changing discrimination. A logistic model trained on about 300 labelled respondents matched the zero-shot LLM.
+The study is a benchmark, not a new predictor. Its main findings are negative: on the full analytic samples, a 35B LLM answering zero-shot reached lower AUC than logistic regression trained on the same eight features for all three outcomes (DeLong p < 0.001), with the same ordering under survey weights; on 300-person test sets Qwen4 differed from logistic regression only for depression (p = 0.160, 0.299 and 0.006) and Muse-30B only for hypertension (p < 0.001, 0.130 and 0.123); LLM scores were miscalibrated, and Platt scaling fixed the Brier score without changing discrimination. A logistic model trained on about 300 labelled respondents matched the zero-shot LLM.
 
 ## Data
 
@@ -48,7 +48,7 @@ Qwen4 versus logistic regression DeLong p = 0.160, 0.299 and 0.006. Qwen4 positi
 
 Full-sample evaluation (zero-shot LLMs vs five-fold out-of-fold trained models, n = 4,963 / 5,005 / 4,440): AUC 0.737, 0.737 and 0.657 for Qwen4 and 0.699, 0.690 and 0.637 for Muse against 0.767, 0.792 and 0.701 for logistic regression (DeLong p < 0.001 for all); survey-weighted AUC 0.747, 0.764 and 0.639 for Qwen4 and 0.715, 0.699 and 0.631 for Muse against 0.780, 0.812 and 0.681, with paired weighted differences of −0.034, −0.048 and −0.042 for Qwen4 and −0.065, −0.113 and −0.051 for Muse (balanced repeated replication, 64 replicates, Fay 0.5). The Muse depression weighted difference includes zero (−0.103 to 0.001).
 
-External validation (NHANES 2017–2018, 300 per outcome): logistic regression AUC 0.801, 0.740 and 0.712; Qwen4-35B 0.750, 0.653 and 0.646 (DeLong p versus logistic regression 0.004, <0.001 and 0.159); Muse-30B 0.656, 0.660 and 0.525.
+External validation (NHANES 2017–2018, 300 per outcome): logistic regression AUC 0.801, 0.740 and 0.712; Qwen4-35B 0.750, 0.653 and 0.646 (DeLong p versus logistic regression 0.004, <0.001 and 0.159); Muse-30B 0.656, 0.660 and 0.525 (p < 0.001, 0.017 and 0.004; all three significant).
 
 Learning curve (logistic regression on n labelled respondents, 300-person test sets, mean of 20 draws): hypertension 0.758 at n = 300 and 0.772 at the full training set; diabetes 0.772 and 0.799; depression 0.693 and 0.749. Zero-shot Qwen4 reached 0.748, 0.771 and 0.664.
 
@@ -62,7 +62,7 @@ The folder submission_JMS/ holds the Word files, 600 dpi figures and table CSVs 
 - `Scripts/` — analysis code; `README.txt` gives the run order.
 - `Data/` — derived analytic dataset, test sets, per-respondent LLM outputs (including rescore records), summary tables, filled TRIPOD+AI and TRIPOD-LLM checklists.
 - `Tables/` — main manuscript tables (CSV): `table1_characteristics.csv`, `table2_test_set.csv`, `table3_full_external.csv`.
-- `Figures/` — main figures 1–4 as PDF and 300 dpi TIFF; `Figures/Supplementary_Figures/` — Figures S1–S4. Rendered with R 4.6.1 and ggplot2 4.0.3 (`Scripts/make_figures_v5.R`).
+- `Figures/` — main figures 1–4 as PDF and 600 dpi TIFF; `Figures/Supplementary_Figures/` — Figures S1–S4 at 600 dpi. Rendered with R 4.6.1 and ggplot2 4.0.3 (`Scripts/make_figures_v5.R`).
 
 ## Reproduce
 
