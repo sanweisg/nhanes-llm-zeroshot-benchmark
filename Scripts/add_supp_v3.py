@@ -104,10 +104,10 @@ table(d, S24, 'Table S24. Learning curve: logistic regression trained on n label
 
 h1(d, 'Supplementary Figures')
 figs = [
-    ('Figure4_positive_rate_preview.png', 'Figure S1. Predicted and observed positive rates on the 300-person test sets. Points are the proportion classified positive (Qwen4-35B basic prompt, Muse-30B) and observed prevalence; labels are percentage-point differences.', 15.0),
-    ('Figure5_age_subgroup_preview.png', 'Figure S2. Predicted positive rate by age group for Qwen4-35B and Muse-30B against observed prevalence.', 15.5),
-    ('Figure6_decision_curve_preview.png', 'Figure S3. Decision curves for the three outcomes over threshold probabilities 0.05–0.60.', 15.5),
-    ('Figure7_subgroup_forest_preview.png', 'Figure S4. Balanced accuracy by sex and education with 95% bootstrap confidence intervals.', 15.5),
+    ('Figure4_positive_rate_600dpi.png', 'Figure S1. Predicted and observed positive rates on the 300-person test sets. Points are the proportion classified positive (Qwen4-35B basic prompt, Muse-30B) and observed prevalence; labels are percentage-point differences.', 15.0),
+    ('Figure5_age_subgroup_600dpi.png', 'Figure S2. Predicted positive rate by age group for Qwen4-35B and Muse-30B against observed prevalence.', 15.5),
+    ('Figure6_decision_curve_600dpi.png', 'Figure S3. Decision curves for the three outcomes over threshold probabilities 0.05–0.60.', 15.5),
+    ('Figure7_subgroup_forest_600dpi.png', 'Figure S4. Balanced accuracy by sex and education with 95% bootstrap confidence intervals.', 15.5),
 ]
 for fn, cap, w in figs:
     p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER

@@ -48,6 +48,7 @@ save_all <- function(p, name, w, h) {
   ggsave(file.path(outdir, paste0(name, ".pdf")), p, device = cairo_pdf, width = w, height = h, units = "mm")
   ggsave(file.path(outdir, paste0(name, ".tiff")), p, device = "tiff", width = w, height = h, units = "mm", dpi = 600, compression = "lzw", type = "cairo")
   ggsave(file.path(outdir, paste0(name, "_preview.png")), p, device = "png", width = w, height = h, units = "mm", dpi = 220, type = "cairo")
+  ggsave(file.path(outdir, paste0(name, "_600dpi.png")), p, device = "png", width = w, height = h, units = "mm", dpi = 600, type = "cairo")
 }
 
 # ---------------- Figure 1: AUC across the three evaluation settings ----------------
@@ -90,12 +91,13 @@ d1 <- d1[!is.na(d1$auc), ]
 d1$has_ci <- !is.na(d1$auc_lo)
 
 p1 <- ggplot(d1, aes(x = auc, y = model, colour = model)) +
-  geom_point(size = 1.15) +
-  geom_errorbar(aes(xmin = auc_lo, xmax = auc_hi), width = 0, linewidth = 0.85, orientation = "y", na.rm = TRUE) +
+  geom_errorbar(aes(xmin = auc_lo, xmax = auc_hi), width = 0.24, linewidth = 0.55, orientation = "y", na.rm = TRUE) +
+  geom_point(aes(fill = model), shape = 21, size = 1.9, stroke = 0.45, colour = "white", na.rm = TRUE) +
   geom_text(aes(x = ifelse(is.na(auc_hi), auc, auc_hi), label = sprintf("%.3f", auc)),
-            hjust = -0.18, vjust = 0.35, size = 2.35, family = FONT, show.legend = FALSE) +
+            hjust = -0.28, vjust = 0.35, size = 2.35, family = FONT, show.legend = FALSE) +
   facet_grid(setting ~ outcome) +
   scale_colour_manual(values = mod_col, guide = "none") +
+  scale_fill_manual(values = mod_col, guide = "none") +
   scale_x_continuous(limits = c(0.35, 0.97), breaks = c(0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
                      expand = expansion(mult = c(0.01, 0.01))) +
   labs(x = "AUC (95% CI)", y = NULL) +
@@ -141,16 +143,28 @@ long2$panel <- factor(long2$panel, levels = c("A  AUC", "B  Classified positive 
 obs2 <- data.frame(outcome = factor(c("Hypertension", "Diabetes", "Depression"), levels = out_lab),
                    yint = c(55.0, 16.3, 12.7),
                    panel = factor("B  Classified positive (%)", levels = c("A  AUC", "B  Classified positive (%)")))
-p3 <- ggplot(long2, aes(x = prompt, y = value, colour = outcome, group = outcome)) +
-  geom_hline(data = obs2, aes(yintercept = yint, colour = outcome), linetype = "22", linewidth = 0.35, alpha = 0.55, show.legend = FALSE) +
+p3a <- ggplot(long2[long2$panel == "A  AUC", ], aes(x = prompt, y = value, colour = outcome, group = outcome)) +
   geom_line(linewidth = 0.6) +
   geom_point(size = 1.9) +
-  facet_wrap(~ panel, scales = "free_y", nrow = 1) +
   scale_colour_manual(values = out_col_lab) +
   scale_y_continuous(expand = expansion(mult = c(0.08, 0.10))) +
-  labs(x = NULL, y = NULL) +
+  labs(x = NULL, y = "AUC", title = "A  AUC") +
   theme_premium() +
-  theme(panel.grid.major.y = element_line(linewidth = 0.22, colour = "grey92"))
+  theme(plot.title = element_text(face = "bold", size = 9.5, hjust = 0),
+        panel.grid.major.y = element_line(linewidth = 0.22, colour = "grey92"))
+p3b <- ggplot(long2[long2$panel == "B  Classified positive (%)", ], aes(x = prompt, y = value, colour = outcome, group = outcome)) +
+  geom_hline(data = obs2, aes(yintercept = yint, colour = outcome), linetype = "22", linewidth = 0.35, alpha = 0.55) +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.9) +
+  scale_colour_manual(values = out_col_lab) +
+  scale_y_continuous(expand = expansion(mult = c(0.08, 0.14))) +
+  labs(x = NULL, y = "Classified positive (%)", title = "B  Classified positive (%)", subtitle = "Dashed lines: observed prevalence") +
+  theme_premium() +
+  theme(legend.position = "none",
+        plot.title = element_text(face = "bold", size = 9.5, hjust = 0),
+        plot.subtitle = element_text(size = 7.5, colour = "grey35", hjust = 0),
+        panel.grid.major.y = element_line(linewidth = 0.22, colour = "grey92"))
+p3 <- p3a | p3b
 save_all(p3, "Figure3_prompt_sensitivity", 172, 82)
 
 # ---------------- Figure 4: learning curve ----------------

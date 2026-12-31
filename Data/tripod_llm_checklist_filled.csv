@@ -11,7 +11,7 @@ Item,Checklist item,Reported in manuscript
 5e,Handling of missing and imbalanced data,2.1; 2.2
 6a,"LLM name, version, and last date of training","2.3 Large language models (model names, quantization, llama.cpp build; training-data cutoff not reported)"
 6b,"LLM development process, architecture, fine-tuning, alignment",2.3 (open-weight models used as released; no fine-tuning)
-6c,"Prompt engineering and inference settings (seed, temperature, max tokens)",2.3; Appendix A; Table S1
+6c,"Prompt engineering and inference settings (seed, temperature, max tokens)",2.3; prompt texts (supplement); Table S1
 6d,Initial and post-processed LLM output,"2.3 (raw response; first-word Yes/No for Qwen4, last Yes/No token for Muse; p_yes from token probabilities)"
 6e,"Classification rules, probability derivation, thresholds",2.3; 2.4
 7a,"Quality metrics of generative outputs (consistency, relevance, accuracy)",2.4; 3.3; Table S5 (answer distribution)
@@ -22,7 +22,7 @@ Item,Checklist item,Reported in manuscript
 8a,Annotation guidelines and examples,Not applicable (no annotation)
 8b,Number of annotators and inter-annotator agreement,Not applicable (no annotation)
 8c,Background and experience of annotators,Not applicable (no annotation)
-9a,"Processes used during prompt design, curation, and selection",2.3; Appendix A
+9a,"Processes used during prompt design, curation, and selection",2.3; prompt texts (supplement)
 9b,Data used to develop the prompts,2.3 (prompts written from variable definitions; no test data used)
 10,Preprocessing before summarisation,Not applicable (no summarisation task)
 11,Instruction tuning/alignment data and interface,Not applicable (no instruction tuning)
@@ -39,7 +39,7 @@ Item,Checklist item,Reported in manuscript
 16b,Characteristics overall and by data source or setting,3.1; Table 1
 16c,Distribution of clinical variables between development and evaluation data,Table 1 (overall sample); Section 2.2 (random split of the same analytic sample)
 16d,Numbers and events in each analysis,3.1; Table 1; Table 2
-17,LLM performance according to pre-specified metrics,3.2-3.5; Tables 2-4; Figures 1-7
+17,LLM performance according to pre-specified metrics,3.2-3.6; Tables 2-3; Figures 1-4; Tables S1-S22
 18,Results of any LLM updating,Not applicable (no fine-tuning or updating)
 19a,Overall interpretation including fairness,4 Discussion
 19b,"Limitations and effects on bias, uncertainty, generalisability",4 Discussion (limitations paragraph)
