@@ -133,7 +133,7 @@ def add_para(text, bold=False):
 
 
 add_para('Additional files', True)
-add_para('Additional file 1: Supplementary Tables S1–S28 (DOCX). Full performance metrics, calibration, subgroups, TRIPOD+AI and TRIPOD-LLM checklists, HbA1c sensitivity, few-shot stability, 8B models, DeLong tests, calibration slopes, decision curves, external validation, the full-sample evaluation and the learning-curve data.')
+add_para('Additional file 1: Supplementary Tables S1–S30 (DOCX). Full performance metrics, calibration, subgroups, TRIPOD+AI and TRIPOD-LLM checklists, HbA1c sensitivity, few-shot stability, 8B models, DeLong tests, calibration slopes, decision curves, external validation, the full-sample evaluation and the learning-curve data.')
 add_para('Additional file 2: Supplementary Figures S1–S4 (PDF and TIFF, 600 dpi).')
 add_para('Additional file 3: Analysis scripts, derived datasets and prompts (ZIP).')
 
