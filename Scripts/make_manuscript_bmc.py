@@ -72,7 +72,7 @@ REF = {
 }
 
 DECL = {
- 'Ethics approval.': 'Ethics approval and consent to participate. The NHANES protocol was approved by the National Center for Health Statistics Research Ethics Review Board; the data are publicly available and de-identified. This secondary analysis of public data is exempt from further ethics review.',
+ 'Ethics approval.': 'Ethics approval and consent to participate. The NHANES protocol was approved by the National Center for Health Statistics Research Ethics Review Board; the data are publicly available and de-identified. This secondary analysis used no participant contact and no identifiable information and was therefore not submitted to the Medical Ethics Review Committee of North China University of Science and Technology, which reviews research involving human participants.',
  'Data availability.': 'Availability of data and materials. NHANES 2021–2023 and 2017–2018 data are available from the National Center for Health Statistics (https://wwwn.cdc.gov/nchs/nhanes/). Analysis code is available at https://github.com/sanweisg/nhanes-llm-zeroshot-benchmark. The derived analytic dataset, test sets, per-respondent model outputs, calibration sample outputs and derived tables are available from the corresponding author on reasonable request and in the same repository.',
  'Code availability.': 'Code availability. Python 3.12 (pandas 2.3, scikit-learn 1.9, XGBoost 3.4, LightGBM 4.7); R 4.6.1 (ggplot2 4.0.3). Analysis scripts and prompt templates are available at the same repository and from the corresponding author on reasonable request.',
  'Conflict of interest.': 'Competing interests. The author declares no competing interests.',
