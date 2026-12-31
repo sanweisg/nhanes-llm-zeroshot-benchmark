@@ -21,7 +21,7 @@ For each outcome, 300 respondents form a stratified test set (random seed 42); t
 ## Models
 
 - Trained models: logistic regression, random forest, XGBoost, LightGBM.
-- LLMs run locally with llama.cpp b13435 on one RTX 4080 Laptop (12 GB), temperature 0, top-10 log-probabilities, no speculative decoding, no flash-attention flag:
+- LLMs run with llama.cpp b13435 (temperature 0, no speculative decoding, no flash-attention flag). Qwen4-35B-A3B, the two 8B models and the test-set and external Muse-30B answers were produced on one RTX 4080 Laptop (12 GB) with top-10 log-probabilities. The Muse-30B full-sample answers (14,408 calls) and one repeat of the 900 Muse test calls were produced on a rented RTX 5090 (32 GB) with the same build and sampling settings (about 1.7 s per call); the two GPU runs agreed on 93.7% of the 900 test answers and on 844 of the 900 respondents that overlap with the full-sample run:
   - Qwen4-35B-A3B (UD-IQ4_XS), thinking disabled, max 4 tokens, three prompts (basic, with definition, few-shot);
   - Muse-Glimmer-1.5-30B (UD-Q3_K_XL), reasoning effort low, max 600 tokens (one retry at 900), basic prompt;
   - Qwen3-8B (Q4_K_M), thinking disabled, basic prompt;
@@ -46,7 +46,7 @@ Because the server returns log-probabilities only for the generated token, the Y
 
 Qwen4 versus logistic regression DeLong p = 0.160, 0.299 and 0.006. Qwen4 positive rates: 64.0%, 25.0% and 20.3% against observed 55.0%, 16.3% and 12.7%. Independent Platt scaling reduced Qwen4 Brier scores from 0.261/0.175/0.198 to 0.207/0.118/0.107 with AUC unchanged.
 
-Full-sample evaluation (Qwen4 zero-shot vs five-fold out-of-fold trained models): AUC 0.737, 0.737 and 0.657 for Qwen4 against 0.767, 0.792 and 0.701 for logistic regression (DeLong p < 0.001 for all three); survey-weighted AUC 0.747, 0.764 and 0.639 against 0.780, 0.812 and 0.681, with paired weighted differences −0.034, −0.048 and −0.042 (balanced repeated replication, 64 replicates, Fay 0.5).
+Full-sample evaluation (zero-shot LLMs vs five-fold out-of-fold trained models, n = 4,963 / 5,005 / 4,440): AUC 0.737, 0.737 and 0.657 for Qwen4 and 0.699, 0.690 and 0.637 for Muse against 0.767, 0.792 and 0.701 for logistic regression (DeLong p < 0.001 for all); survey-weighted AUC 0.747, 0.764 and 0.639 for Qwen4 and 0.715, 0.699 and 0.631 for Muse against 0.780, 0.812 and 0.681, with paired weighted differences of −0.034, −0.048 and −0.042 for Qwen4 and −0.065, −0.113 and −0.051 for Muse (balanced repeated replication, 64 replicates, Fay 0.5). The Muse depression weighted difference includes zero (−0.103 to 0.001).
 
 External validation (NHANES 2017–2018, 300 per outcome): logistic regression AUC 0.801, 0.740 and 0.712; Qwen4-35B 0.750, 0.653 and 0.646 (DeLong p versus logistic regression 0.004, <0.001 and 0.159); Muse-30B 0.656, 0.660 and 0.525.
 
@@ -65,7 +65,7 @@ Python 3.12 with pandas 2.3, numpy, scikit-learn 1.9, xgboost 3.4, lightgbm 4.7,
 
 ## Notes
 
-- External validation used NHANES 2017–2018 (cycle J) with 300 respondents per outcome; trained models were applied unchanged and Qwen4-35B answered the basic prompt zero-shot. Muse-30B was also run on the external sample with the basic prompt and low reasoning effort (AUC 0.656, 0.660 and 0.525). Muse was not evaluated on the full samples.
+- External validation used NHANES 2017–2018 (cycle J) with 300 respondents per outcome; trained models were applied unchanged and Qwen4-35B answered the basic prompt zero-shot. Muse-30B was also run on the external sample with the basic prompt and low reasoning effort (AUC 0.656, 0.660 and 0.525) and on the full samples on a rented RTX 5090 (AUC 0.699, 0.690 and 0.637). Because Muse answers are not reproducible across runs, the full-sample and test-set Muse results come from different runs and GPUs: the 300 test respondents that appear in both runs agree on 844 of 900 answers, and the repeat of the 900 test calls agrees on 93.7%. Table S29 of the manuscript reports both comparisons; Data/rental_muse_test900.csv, Data/rental_muse_agreement.csv and Data/rental_muse_determinism20.csv hold the raw records.
 - The HbA1c sensitivity analysis was run for Qwen4-35B, Muse-30B and the four trained models on the 292 test respondents with HbA1c measured. A further analysis excluded the 181 respondents with missing HbA1c and no self-reported diagnosis and refitted the four trained models on the remaining training set (4,532 respondents): full sample n = 4,824, Qwen4 AUC 0.738, logistic 0.793 (weighted 0.766 and 0.812; paired weighted difference −0.046, 95% CI −0.062 to −0.031); test set n = 292, logistic 0.800, Qwen4 0.772 (DeLong p = 0.285). Tables S27 and S28.
 - Calibration was also checked in the full samples (five-fold cross-fitted Platt scaling) and by transferring the 2021–2023 calibration parameters to the 2017–2018 sample (Tables S25 and S26).
 - Subgroup estimates are descriptive; no design-based variance estimation was performed.

@@ -74,7 +74,7 @@ for _, r in a.iterrows():
                  f"{r.brier_local:.3f}", f"{r.brier_rental:.3f}"])
 table(d, pd.DataFrame(rows, columns=['Outcome', 'n', 'Answers identical', 'Items that changed', 'AUC first run', 'AUC second run', 'Change in AUC', 'Brier first run', 'Brier second run']),
       'Table S29. Muse-30B test sets answered twice on two GPUs.',
-      'Note. The same 300-person test sets and the same prompt were sent twice, once on a laptop GPU and once on a rented GPU, with the same llama.cpp build and sampling settings (temperature 0). Agreement counts identical Yes/No answers; the continuous score is the Yes-token probability. The first run is the one used in Table 2.', fs=7.4)
+      'Note. The same 300-person test sets and the same prompt were sent twice, once on a laptop GPU and once on a rented GPU, with the same llama.cpp build and sampling settings (temperature 0). Agreement counts identical Yes/No answers; the continuous score is the Yes-token probability. The first run is the one used in Table 2. The Muse full-sample run used the rented GPU; on the 300 overlapping respondents its answers agreed with the first (laptop) run in 844 of 900 cases and with the second (rented) run in 899 of 900.', fs=7.4)
 
 b = pd.read_csv(os.path.join(BASE, "rental_muse_determinism20.csv"))
 rows = []
