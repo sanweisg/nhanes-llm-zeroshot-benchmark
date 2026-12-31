@@ -41,4 +41,4 @@ Everything a reviewer or another AI needs to check the manuscript is here: the W
 - `Suggested_reviewers_JMS.docx` is a blank template (Editorial Manager field, usually optional).
 - Reference style is numbered Springer-like, not fully re-typeset to Springer Basic.
 - Reference [1] is an arXiv preprint (the only source for that claim).
-- The ethics statement names the author's institution as the body that does not require ethics review for secondary analysis of public de-identified data; the author confirms this against the institution's policy before submission.
+- The ethics statement says the secondary analysis (public, de-identified data, no participant contact) was not submitted to the Medical Ethics Review Committee of North China University of Science and Technology, which reviews research involving human participants.
