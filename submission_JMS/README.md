@@ -7,7 +7,7 @@ Everything a reviewer or another AI needs to check the manuscript is here: the W
 
 | File | What it is |
 |---|---|
-| `Manuscript_JMS.docx` | Main manuscript. Structured abstract 246 words; main text 3,662 words (Introduction to Conclusions, headings included; abstract, references, tables and figure legends excluded); 3 tables; 4 figure legends; 18 references; continuous line numbers |
+| `Manuscript_JMS.docx` | Main manuscript. Structured abstract 246 words; main text 3,662 words (Introduction to Conclusions, headings included; abstract, references, tables and figure legends excluded); declarations 338 words, so main text plus declarations is 4,000; 3 tables; 4 figure legends; 18 references; continuous line numbers |
 | `Supplementary_Materials.docx` | Tables S1–S30, Figures S1–S4 (embedded at 600 dpi), prompt texts, TRIPOD+AI (S6) and TRIPOD-LLM (S7) checklists |
 | `Cover_Letter_JMS.docx` | Cover letter |
 | `Title_page_JMS.docx` | Title page (same sentence-case title as the manuscript) |
