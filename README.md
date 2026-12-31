@@ -52,6 +52,11 @@ External validation (NHANES 2017–2018, 300 per outcome): logistic regression A
 
 Learning curve (logistic regression on n labelled respondents, 300-person test sets, mean of 20 draws): hypertension 0.758 at n = 300 and 0.772 at the full training set; diabetes 0.772 and 0.799; depression 0.693 and 0.749. Zero-shot Qwen4 reached 0.748, 0.771 and 0.664.
 
+
+## Submission package (Journal of Medical Systems)
+
+The folder submission_JMS/ holds the Word files, 600 dpi figures and table CSVs of the current submission package, with an index in submission_JMS/README.md.
+
 ## Layout
 
 - `Scripts/` — analysis code; `README.txt` gives the run order.
