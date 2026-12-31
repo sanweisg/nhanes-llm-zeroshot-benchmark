@@ -44,7 +44,7 @@ Hypertension: mean systolic blood pressure at least 130 mmHg or diastolic at lea
 
 ## B4. Splits
 
-For each outcome, 300 respondents were drawn at random stratified by outcome (seed 42) as the test set; the remainder formed the training set; a separate 300-person calibration sample was drawn from the training set (seed 43). External validation used 300 respondents per outcome from 2017–2018 (seed 42). The full analytic samples were evaluated with five-fold out-of-fold predictions for the trained models and zero-shot answers for Qwen4.
+For each outcome, 300 respondents were drawn at random stratified by outcome (seed 42) as the test set; the remainder formed the training set; a separate 300-person calibration sample was drawn from the training set (seed 43). External validation used 300 respondents per outcome from 2017–2018 (seed 42). The full analytic samples were evaluated with five-fold out-of-fold predictions for the trained models and zero-shot answers for Qwen4-35B and Muse-30B; Muse-30B answered the full samples on a rented RTX 5090 in a separate run, and its answers agreed with the test-set run in 844 of the 900 overlapping respondents.
 
 ## B5. Preprocessing and weights
 
