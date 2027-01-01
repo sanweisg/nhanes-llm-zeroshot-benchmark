@@ -13,7 +13,7 @@ Everything a reviewer or another AI needs to check the manuscript is here: the W
 | `Cover_Letter_JMS.docx` | Cover letter (dated 1 January 2027, first person singular) |
 | `Title_page_JMS.docx` | Title page with author contributions and AI disclosure |
 | `Suggested_reviewers_JMS.docx` | Blank template (optional field); the author fills 3 + 2 names before submitting |
-| `Figures/Fig1–Fig4.tiff` + `.pdf`, `Figures/Supplementary_Figures/FigS1–FigS4.tiff` + `.pdf` | 600 dpi TIFF and vector PDF |
+| `Figures/Fig1–Fig4.tiff` + `.pdf`, `Figures/FigS1–FigS4.tiff` + `.pdf` | 600 dpi TIFF and vector PDF, all in one folder |
 | `Tables/table1_characteristics.csv`, `table2_full_external.csv`, `table3_test_set.csv` | Identical to the tables in the manuscript |
 | `ethics_survey_60_NHANES_papers.csv` + `.md` | Survey of how 60 recent NHANES papers word their ethics statement |
 | `JMS_投稿清单.docx`, `投稿上传清单_JMS.docx` | Internal checklists (Chinese); not for upload |
@@ -28,7 +28,7 @@ Everything a reviewer or another AI needs to check the manuscript is here: the W
 - Supplementary material called "Online Resource 1" (and Online Resource 2 for the model card) in the text.
 - Abstract spells out NHANES and AUC; Methods 2.3 carries one sentence on AI tools, with details under Statements and Declarations; Online Resource 2 is named in Methods.
 - Figure captions describe every legend entry (Fig. 1 rows are the three models; Fig. 2 has no error bars; Fig. 3 lines are logistic regression, Qwen4 raw and Qwen4 Platt; Fig. 4 solid line is logistic regression on the full training set and dashed line is zero-shot Qwen4).
-- Supplement retitled "Online Resource 1" with journal line, corresponding e-mail and a full contents paragraph (Tables S1–S30, Figures S1–S4); supplementary figures reordered so they are cited as S1, S2, S3, S4.
+- Supplement retitled "Online Resource 1" with journal line, corresponding e-mail and a full contents paragraph (Tables S1–S30, Figures S1–S4); supplementary figures reordered so they are cited as S1, S2, S3, S4; supplementary figures moved into `Figures/` (no subfolder).
 - Model card retitled "Online Resource 2" with journal, title, author, affiliation, ORCID and e-mail.
 
 ## Numbers a checker should confirm against the manuscript

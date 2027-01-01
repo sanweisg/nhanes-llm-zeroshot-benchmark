@@ -45,7 +45,7 @@ r = t.add_run('Model card and dataset datasheet')
 r.bold = True; r.font.size = Pt(15); r.font.name = 'Times New Roman'
 r._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'), '宋体')
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-r = p.add_run('Online Resource 2. Model card and dataset datasheet. Supplementary to: Discrimination and calibration of zero-shot open-weight language models for predicting chronic conditions from survey data: a benchmark against trained models in NHANES 2021–2023')
+r = p.add_run('Online Resource 2. Model card and dataset datasheet. Supplementary to: Discrimination and calibration of zero-shot open-weight language models for predicting chronic conditions from survey data: a benchmark against trained models in NHANES 2021–2023. Journal of Medical Systems')
 r.italic = True; r.font.size = Pt(9.5); r.font.name = 'Times New Roman'
 r._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'), '宋体')
 
