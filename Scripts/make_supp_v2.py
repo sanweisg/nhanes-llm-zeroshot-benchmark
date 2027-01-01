@@ -76,6 +76,7 @@ def table(d, df, caption, note=None, fs=7.6):
 # ---------------- Supplementary ----------------
 sup = new_doc()
 para(sup, 'Online Resource 1', 14, True, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False)
+para(sup, 'Journal of Medical Systems', 10.5, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False)
 para(sup, 'Supplementary tables S1–S30, figures S1–S4 and prompt texts', 11, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False)
 para(sup, 'Discrimination and calibration of zero-shot open-weight language models for predicting chronic conditions from survey data: a benchmark against trained models in NHANES 2021–2023', 10.5, italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False)
 para(sup, 'Jinlu Yan, ORCID 0009-0002-5072-3509, School of Public Health, North China University of Science and Technology, Tangshan, Hebei, China. Corresponding author: jinlu@stu.ncst.edu.cn', 10, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False)
