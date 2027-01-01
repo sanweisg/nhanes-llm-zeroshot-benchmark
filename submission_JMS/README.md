@@ -1,22 +1,33 @@
 # JMS submission package (Journal of Medical Systems)
 
-Snapshot copied from the author's working folder `JMS_投稿包` on 2027-01-01 00:30 (Beijing time).
+Snapshot copied from the author's working folder `JMS_投稿包` on 2027-01-02 02:00 (Beijing time).
 Everything a reviewer or another AI needs to check the manuscript is here: the Word files, the 600 dpi figures, the table CSVs, and the source data/scripts elsewhere in this repository.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `Manuscript_JMS.docx` | Main manuscript. Structured abstract 246 words; main text 3,656 words (Introduction to Conclusions, headings included; abstract, references, tables and figure legends excluded); declarations 336 words, so main text plus declarations is 3,994; 3 tables; 4 figure legends; 18 references; continuous line numbers |
-| `Supplementary_Materials.docx` | Tables S1–S30, Figures S1–S4 (embedded at 600 dpi), prompt texts, TRIPOD+AI (S6) and TRIPOD-LLM (S7) checklists |
-| `Cover_Letter_JMS.docx` | Cover letter |
-| `Title_page_JMS.docx` | Title page (same sentence-case title as the manuscript) |
-| `Suggested_reviewers_JMS.docx` | Blank template; the author fills in 3 + 2 names before submitting (optional field in Editorial Manager) |
-| `Model_card_and_Datasheet.docx` | Model card (Part A) and dataset datasheet (Part B), encouraged by the journal |
-| `Figures/` | 4 main figures and 4 supplementary figures, 600 dpi TIFF + vector PDF |
-| `Tables/` | `table1_characteristics.csv`, `table2_test_set.csv`, `table3_full_external.csv` — identical to the tables in the manuscript |
+| `Manuscript_JMS.docx` | Main manuscript. Structured abstract 248 words; main text 3,690 words (Introduction to Conclusions, headings included; abstract, references, tables and figure legends excluded); statements 309 words; 3 tables; 4 figures embedded in the body with captions (600 dpi TIFF + PDF uploaded separately); 18 references in Springer numbered style with DOI links; page numbers; continuous line numbers |
+| `Supplementary_Materials.docx` / `ESM_1.pdf` | Online Resource 1: Tables S1–S30, Figures S1–S4 (embedded at 600 dpi), prompt texts, TRIPOD+AI (S6) and TRIPOD-LLM (S7) checklists |
+| `Model_card_and_Datasheet.docx` / `ESM_2.pdf` | Online Resource 2: model card (Part A) and dataset datasheet (Part B) |
+| `Cover_Letter_JMS.docx` | Cover letter (dated 1 January 2027, first person singular) |
+| `Title_page_JMS.docx` | Title page with author contributions and AI disclosure |
+| `Suggested_reviewers_JMS.docx` | Blank template (optional field); the author fills 3 + 2 names before submitting |
+| `Figures/Fig1–Fig4.tiff` + `.pdf`, `Figures/Supplementary_Figures/FigS1–FigS4.tiff` + `.pdf` | 600 dpi TIFF and vector PDF |
+| `Tables/table1_characteristics.csv`, `table2_full_external.csv`, `table3_test_set.csv` | Identical to the tables in the manuscript |
+| `ethics_survey_60_NHANES_papers.csv` + `.md` | Survey of how 60 recent NHANES papers word their ethics statement |
 | `JMS_投稿清单.docx`, `投稿上传清单_JMS.docx` | Internal checklists (Chinese); not for upload |
-| `ethics_survey_60_NHANES_papers.csv` + `.md` | Survey of how 60 recent NHANES papers word their ethics statement (PubMed Central, 2024-2026): 24 name only the NCHS board plus an exempt/no-additional-approval sentence, 14 name only the NCHS board, 10 say exempt/not applicable without naming a committee, 9 have their own institutional approval number (mostly studies that also used a local cohort) |
+
+## What changed on 2027-01-02 (format pass against the JMS guidelines page)
+
+- Body font 10 pt Times New Roman; automatic page number in the footer.
+- Heading "Statements and Declarations"; "Competing interests" and "Consent to publish".
+- Figure captions start with bold "Fig. N" (no punctuation after the number, no final period); panel letters (a)(b)(c).
+- Tables and figures numbered by first citation: Table 1 baseline, Table 2 full sample and external, Table 3 test sets; Fig. 1 AUC in three settings, Fig. 2 prompt sensitivity, Fig. 3 calibration, Fig. 4 learning curve. Figures are embedded in the body.
+- References converted to Springer numbered style, each with a DOI or URL (arXiv DOIs added for [1] and [11]; [10] is an NCHS web page with access date).
+- Supplementary material called "Online Resource 1" (and Online Resource 2 for the model card) in the text.
+- Abstract spells out NHANES and AUC; Methods 2.3 carries one sentence on AI tools, with details under Statements and Declarations.
+- Supplement retitled "Online Resource 1" with journal line, corresponding e-mail and a full contents paragraph (Tables S1–S30, Figures S1–S4).
 
 ## Numbers a checker should confirm against the manuscript
 
@@ -39,7 +50,6 @@ Everything a reviewer or another AI needs to check the manuscript is here: the W
 
 ## Known open items before submission
 
-- `Suggested_reviewers_JMS.docx` is a blank template (Editorial Manager field, usually optional).
-- Reference style is numbered Springer-like, not fully re-typeset to Springer Basic.
-- Reference [1] is an arXiv preprint (the only source for that claim).
-- The ethics statement follows the modal wording of recent NHANES papers: NCHS Research Ethics Review Board approved the NHANES protocols and participants gave written informed consent; the secondary analysis used publicly available, de-identified data, so additional institutional review board approval was not required (Article 32, 2023 Measures). See `ethics_survey_60_NHANES_papers.md` for the 60-paper survey behind this wording.
+- `Suggested_reviewers_JMS.docx` is a blank template (optional field).
+- The ethics statement follows the modal wording of recent NHANES papers: NCHS Research Ethics Review Board approved the NHANES protocols and participants gave written informed consent; the secondary analysis used publicly available, de-identified data, so additional institutional review board approval was not required (Article 32, 2023 Measures). See `ethics_survey_60_NHANES_papers.md`.
+- The TRIPOD+AI and TRIPOD-LLM checklists are inside Online Resource 1 as Tables S6 and S7.
