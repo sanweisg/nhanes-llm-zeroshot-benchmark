@@ -16,6 +16,7 @@ Everything a reviewer or another AI needs to check the manuscript is here: the W
 | `Figures/` | 4 main figures and 4 supplementary figures, 600 dpi TIFF + vector PDF |
 | `Tables/` | `table1_characteristics.csv`, `table2_test_set.csv`, `table3_full_external.csv` — identical to the tables in the manuscript |
 | `JMS_投稿清单.docx`, `投稿上传清单_JMS.docx` | Internal checklists (Chinese); not for upload |
+| `ethics_survey_60_NHANES_papers.csv` + `.md` | Survey of how 60 recent NHANES papers word their ethics statement (PubMed Central, 2024-2026): 24 name only the NCHS board plus an exempt/no-additional-approval sentence, 14 name only the NCHS board, 10 say exempt/not applicable without naming a committee, 9 have their own institutional approval number (mostly studies that also used a local cohort) |
 
 ## Numbers a checker should confirm against the manuscript
 
