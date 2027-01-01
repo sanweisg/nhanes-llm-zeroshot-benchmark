@@ -21,6 +21,8 @@ ABSTRACT = {
  'Conclusions:': 'Conclusions: Zero-shot LLMs ranked respondents slightly worse than trained models and were miscalibrated; calibration corrected the level of risk but not the ranking. Trained models remain the default.',
 }
 
+ABSTRACT = {}  # v4 already carries the final abstract (NHANES and AUC expanded)
+
 def set_text(p, text):
     if not p.runs:
         p.add_run(text); return
@@ -85,14 +87,11 @@ if fund is not None and find_para('Acknowledgements.') is None:
     np_ = copy.deepcopy(fund._p); fund._p.addnext(np_)
     set_text(Paragraph(np_, fund._parent), 'Acknowledgements. Not applicable.')
 
-# 6. drop embedded figures, keep legends
+# 6. keep embedded figures (JMS: figures within the body of the text)
 legends = []
 for p in d.paragraphs:
     if p._p.xpath('.//w:drawing'):
         legends.append(p.text.strip())
-for p in list(d.paragraphs):
-    if p._p.xpath('.//w:drawing'):
-        p._p.getparent().remove(p._p)
 
 # 7. add data/code statement at end? already in declarations.
 # continuous line numbers (reviewer convenience)
