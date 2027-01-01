@@ -7,7 +7,7 @@ Everything a reviewer or another AI needs to check the manuscript is here: the W
 
 | File | What it is |
 |---|---|
-| `Manuscript_JMS.docx` | Main manuscript. Structured abstract 248 words; main text 3,690 words (Introduction to Conclusions, headings included; abstract, references, tables and figure legends excluded); statements 309 words; 3 tables; 4 figures embedded in the body with captions (600 dpi TIFF + PDF uploaded separately); 18 references in Springer numbered style with DOI links; page numbers; continuous line numbers |
+| `Manuscript_JMS.docx` | Main manuscript. Structured abstract 248 words; main text 3,691 words (Introduction to Conclusions, headings included; abstract, references, tables and figure legends excluded); statements 309 words; 3 tables; 4 figures embedded in the body with captions (600 dpi TIFF + PDF uploaded separately); 18 references in Springer numbered style with DOI links; page numbers; continuous line numbers |
 | `Supplementary_Materials.docx` / `ESM_1.pdf` | Online Resource 1: Tables S1–S30, Figures S1–S4 (embedded at 600 dpi), prompt texts, TRIPOD+AI (S6) and TRIPOD-LLM (S7) checklists |
 | `Model_card_and_Datasheet.docx` / `ESM_2.pdf` | Online Resource 2: model card (Part A) and dataset datasheet (Part B) |
 | `Cover_Letter_JMS.docx` | Cover letter (dated 1 January 2027, first person singular) |
