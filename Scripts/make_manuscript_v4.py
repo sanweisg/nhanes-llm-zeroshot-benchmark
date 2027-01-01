@@ -391,9 +391,9 @@ table(d, T2, 'Table 3. Discrimination and calibration on the 300-person test set
 d.add_page_break()
 h1(d, 'Figures')
 figure(d, os.path.join(FIG, "Figure1_auc_settings_preview.png"),
-       'Fig. 1. AUC (95% CI) in the three settings: (a) 300-person test sets; (b) full analytic samples; (c) external NHANES 2017–2018 sample. Points are logistic regression, Qwen4-35B and Muse-30B. Muse-30B full-sample answers came from a separate GPU run.', 15.8)
+       'Fig. 1. AUC (95% CI) in the three settings: (a) 300-person test sets; (b) full analytic samples; (c) external NHANES 2017–2018 sample. Rows are Muse-30B, Qwen4-35B and logistic regression; points are AUC with 95% CI. Muse-30B full-sample answers came from a separate GPU run.', 15.8)
 figure(d, os.path.join(FIG, "Figure3_prompt_sensitivity_preview.png"),
-       'Fig. 2. Prompt sensitivity of Qwen4-35B: (a) AUC and (b) proportion classified positive under the basic, definition and few-shot prompts; dashed lines are observed prevalence; bars are 95% CIs.', 15.0)
+       'Fig. 2. Prompt sensitivity of Qwen4-35B: (a) AUC and (b) proportion classified positive under the basic, definition and few-shot prompts; dashed lines are observed prevalence.', 15.0)
 figure(d, os.path.join(FIG, "Figure2_calibration_preview.png"),
        'Fig. 3. Calibration on the 300-person test sets: points are quintiles of predicted probability, the diagonal is perfect calibration, and the lines are logistic regression, Qwen4-35B raw scores and Qwen4-35B after Platt scaling fitted on a separate 300-person calibration sample.', 15.8)
 figure(d, os.path.join(FIG, "Figure4_learning_curve_preview.png"),
