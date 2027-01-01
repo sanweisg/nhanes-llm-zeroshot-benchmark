@@ -26,8 +26,10 @@ Everything a reviewer or another AI needs to check the manuscript is here: the W
 - Tables and figures numbered by first citation: Table 1 baseline, Table 2 full sample and external, Table 3 test sets; Fig. 1 AUC in three settings, Fig. 2 prompt sensitivity, Fig. 3 calibration, Fig. 4 learning curve. Figures are embedded in the body.
 - References converted to Springer numbered style, each with a DOI or URL (arXiv DOIs added for [1] and [11]; [10] is an NCHS web page with access date).
 - Supplementary material called "Online Resource 1" (and Online Resource 2 for the model card) in the text.
-- Abstract spells out NHANES and AUC; Methods 2.3 carries one sentence on AI tools, with details under Statements and Declarations.
-- Supplement retitled "Online Resource 1" with journal line, corresponding e-mail and a full contents paragraph (Tables S1–S30, Figures S1–S4).
+- Abstract spells out NHANES and AUC; Methods 2.3 carries one sentence on AI tools, with details under Statements and Declarations; Online Resource 2 is named in Methods.
+- Figure captions describe every legend entry (Fig. 1 rows are the three models; Fig. 2 has no error bars; Fig. 3 lines are logistic regression, Qwen4 raw and Qwen4 Platt; Fig. 4 solid line is logistic regression on the full training set and dashed line is zero-shot Qwen4).
+- Supplement retitled "Online Resource 1" with journal line, corresponding e-mail and a full contents paragraph (Tables S1–S30, Figures S1–S4); supplementary figures reordered so they are cited as S1, S2, S3, S4.
+- Model card retitled "Online Resource 2" with journal, title, author, affiliation, ORCID and e-mail.
 
 ## Numbers a checker should confirm against the manuscript
 

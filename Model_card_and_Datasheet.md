@@ -4,7 +4,9 @@
 
 Model card and dataset datasheet
 
-Supplementary to: Discrimination and Calibration of Zero-Shot Open-Weight Language Models for Predicting Chronic Conditions from Survey Data
+Online Resource 2. Model card and dataset datasheet. Supplementary to: Discrimination and calibration of zero-shot open-weight language models for predicting chronic conditions from survey data: a benchmark against trained models in NHANES 2021–2023. Journal of Medical Systems
+
+Jinlu Yan, ORCID 0009-0002-5072-3509, School of Public Health, North China University of Science and Technology, Tangshan, Hebei, China. Corresponding author: jinlu@stu.ncst.edu.cn
 
 # Part A. Model card
 
